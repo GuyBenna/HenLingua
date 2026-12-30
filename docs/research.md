@@ -122,6 +122,43 @@
 - BOAC 911, 5 במרץ 1966: בואינג 707 התפרק באוויר בגלי הרים ליד פוג'י. 124 הרוגים ([Wikipedia](https://en.wikipedia.org/wiki/BOAC_Flight_911), [ASN](https://aviation-safety.net/wikibase/332421)).
 - **חשוב:** באותו יום השמיים היו בהירים ולא דווח על ענן עדשתי. לכן הסרטון אומר "גלי הרים" ולא "הענן הזה".
 
+## העובדות שמאחורי ארבעת הסרטונים החדשים (p1–p4)
+
+הפורמטים: `p1` ו־`p2` בנויים לפי השוואה על מפה (כמו `n5`), `p3` ו־`p4` לפי "מה יקרה אם" (כמו `n2`).
+
+### p1. לחצות את ישראל
+
+- מטולה עד אילת: כ־417 ק״מ בקו אווירי ([Travelprofy](https://www.travelprofy.com/metula/eilat) 417, [Rome2Rio](https://www.rome2rio.com/s/Eilat/Metula) 418). המקור הממשלתי נותן אורך כולל של כ־420 ק״מ ([משרד החוץ](https://embassies.gov.il/MFA/AboutIsrael/Maps/Pages/Israel-Size-and-Dimension.aspx)).
+- ססנה 172S: מהירות שיוט מרבית 124 קשר ([Cessna](https://cessna.txtav.com/en/piston/cessna-skyhawk), [AOPA](https://www.aopa.org/go-fly/aircraft-and-ownership/aircraft-fact-sheets/cessna-172)). **חישוב:** שעה ו־49 דקות.
+- בואינג 737-800: מאך 0.785 בגובה שיוט ([Global News](https://globalnews.ca/news/61067/boeing-737-800-fact-sheet/), [Skybrary](https://skybrary.aero/aircraft/b738)). **חישוב:** כ־30 דקות.
+- SR-71: שיא רשמי של 3,529.6 קמ״ש, 28 ביולי 1976 ([Smithsonian](https://www.airandspace.si.edu/stories/editorial/setting-records-sr-71-blackbird), [This Day in Aviation](https://www.thisdayinaviation.com/tag/eldon-w-joersz/)). **חישוב:** 7.1 דקות.
+- תחנת החלל: כ־27,600 קמ״ש ([JAXA](https://iss.jaxa.jp/kids/en/space/102.html), [Caltech](https://coolcosmos.ipac.caltech.edu/ask/282-How-fast-does-the-Space-Station-travel-)). ESA כותבת 28,800. **חישוב:** כ־54 שניות.
+- בזמן שהבלקבירד מסיים, הססנה עברה כ־27 ק״מ. ראש פינה רחוקה כ־34 ק״מ ממטולה.
+- כל הזמנים הם במהירות קבועה, בלי רוח, בלי המראה ונחיתה. "דקות מההמראה" בסרטון הוא הזמן מהקו שמעל מטולה.
+
+### p2. הגובה שבו הרוק רותח
+
+- קו ארמסטרונג: כ־63,000 רגל. שם מים רותחים ב־37 מעלות ([Wikipedia](https://en.wikipedia.org/wiki/Armstrong_limit), [Wikipedia, Ebullism](https://www.wikipedia.org/wiki/Ebullism)). הרוק נרתח בתאונה בתא ואקום של NASA. המקורות חלוקים אם זה קרה ב־1965 או ב־1966, ולכן אין תאריך בסרטון. **הרוק, לא הדם:** הדם נמצא בלחץ בתוך כלי הדם.
+- ססנה 172S: תקרת שירות 14,000 רגל ([Cessna](https://cessna.txtav.com/en/piston/cessna-skyhawk), [AOPA](https://www.aopa.org/go-fly/aircraft-and-ownership/aircraft-fact-sheets/cessna-172)). [Embry-Riddle](https://daytonabeach.erau.edu/about/fleet-simulators/cessna-172) רושמת 13,500 לצי שלה.
+- בואינג 737-800: 41,000 רגל ([Skybrary](https://skybrary.aero/aircraft/b738), [Global News](https://globalnews.ca/news/61067/boeing-737-800-fact-sheet/)).
+- 15–20 שניות של הכרה שימושית ב־40,000 רגל ([UBC](https://www.eoas.ubc.ca/courses/atsc113/flying/met_concepts/02-met_concepts/02b-oxygen_physiology/index.html), [Wikipedia](https://en.wikipedia.org/wiki/Time_of_useful_consciousness)). מסמך של ה־FAA נותן "פחות מחצי דקה", ולכן בסרטון נאמר "בערך".
+- SR-71: 85,069 רגל ([Smithsonian](https://www.airandspace.si.edu/stories/editorial/setting-records-sr-71-blackbird)). מקור אחר כותב 85,068.
+- מיג 25: 37,650 מטר, 123,523 רגל, 31 באוגוסט 1977 ([FAI](https://www.fai.org/record/2825), [Guinness](https://www.guinnessworldrecords.com/world-records/highest-altitude-by-an-aircraft-official)). זה זינוק קצר, לא טיסה אופקית. השיא הוא למטוס סילון שממריא מהקרקע.
+- חמצן: ה־FAA ממליץ לחשוב על חמצן מ־10,000 רגל ביום ([FAA](https://www.faa.gov/pilots/training/airman_education/topics_of_interest/hypoxia)). **החובה בתקנות בישראל לא נבדקה.** הסרטון אומר "חושבים על חמצן", לא "חייבים".
+
+### p3. ברק פוגע במטוס
+
+המקורות והסייגים נמצאים בסוף [`prompts/lightning.md`](prompts/lightning.md).
+
+### p4. ציפור נכנסת למנוע
+
+- המניפה זורקת את רוב מה שנכנס כלפי חוץ, אל תעלת המעקף ([Transport Canada](https://tc.gc.ca/eng/civilaviation/publications/tp13549-chapter7-2144.htm), [פטנט](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7963094)). זה לא תמיד: לפי [קבוצת העבודה של AIA](https://www.faa.gov/sites/faa.gov/files/2025-04/AIA_Engine_Bird_Strike_WG_Report.pdf), בכ־27% מהפגיעות באזור המעקף הגיע חומר גם לליבה.
+- ברוב הבליעות אין נזק או שהנזק קטן ([FAA](https://www.faa.gov/regulations_policies/rulemaking/committees/documents/media/TAEeh-biP4-4062015.pdf)). לכן "ברוב הפעמים" ולא "תמיד".
+- מבחן התקינה: ציפורים אל מנוע שעובד בהספק המראה ([14 CFR 33.76](https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-33/subpart-E/section-33.76), [FAA AC 33.76-1A](https://www.faa.gov/documentLibrary/media/Advisory_Circular/33.76-1A.pdf)). בציפור גדולה בודדת המנוע לא חייב להמשיך לעבוד, רק לא לסכן את המטוס.
+- US Airways 1549, 15 בינואר 2009: אווזי קנדה נכנסו לליבה של שני המנועים. כל 155 האנשים ניצלו ([NTSB](https://www.ntsb.gov/investigations/pages/DCA09MA026.aspx), [FAA](https://www.faa.gov/lessons_learned/transport_airplane/accidents/N160US)). המסלול במפה מקורב, וזה מסומן "המחשה".
+- כ־500 מיליון ציפורים מעל ישראל פעמיים בשנה ([ynet](https://www.ynet.co.il/article/4000083), [אוניברסיטת תל אביב](https://english.tau.ac.il/node/3665)).
+- רואים להקה: מטפסים. המובילות עלולות להיות הגבוהות ביותר ([FAA AIM 7-5](https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_5.html)). **לא נמצא מקור ישראלי לאותה המלצה.** מדריך או ספר המטוס קודמים לסרטון.
+
 ## רעיונות לפרקים הבאים
 
 אלה נקודות פתיחה. העובדות בטבלאות **עוד לא נבדקו**, והן ייבדקו מול שני מקורות לפני שכותבים תסריט.
