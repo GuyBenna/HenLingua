@@ -97,11 +97,13 @@ def outside():
     for i in range(60): box('bd', (rnd.uniform(20, 60), rnd.uniform(15, 50), rnd.uniform(6, 22)), (rnd.uniform(-1600, 2200), rnd.choice((-1, 1)) * rnd.uniform(230, 900), -ALT + 6), bm_)
     tx = jet_texture('asia', top=(232, 236, 240), belly=(168, 178, 190), stripe=(14, 96, 104)); jet, fans, fus = airliner('asia', tx, tail=(.01, .2, .22), gear=True); jet.rotation_euler = (0, math.radians(3), 0)
     # opening just behind the left wing, with the door hanging forward on its hinge
-    x0, zc = 21.6, .15; fus.modifiers.new('s', 'SOLIDIFY').thickness = .06; blk = mat('hole', (.01, .012, .015), .9); boolean(fus, box('cut', (.95, 1.6, 1.55), (x0, -1.9, zc), None, .12)); box('in', (2.6, .05, 2.2), (x0, -.6, zc), mat('inl', (.5, .45, .36), .8, emit=.7), 0, jet); w, h, z = smooth_table(FUS, [x0])[0][1:]
+    x0, zc = 21.6, .15; fus.modifiers.new('s', 'SOLIDIFY').thickness = .06; blk = mat('hole', (.01, .012, .015), .9); boolean(fus, box('cut', (.95, 1.6, 1.55), (x0, -1.9, zc), None, .12, jet)); box('in', (2.6, .05, 2.2), (x0, -.6, zc), mat('inl', (.5, .45, .36), .8, emit=.7), 0, jet); w, h, z = smooth_table(FUS, [x0])[0][1:]
     H = empty('H', (x0 - .5, -w - .02, zc), jet); dd = mat('dd', (.88, .9, .92), .35, coat=.5); vs = [[(x, .0 - (1 - math.sqrt(max(0, 1 - (zz / h) ** 2))) * -w - .0 + dy, zz) for x in (0, .92)][::1] for dy in (0,) for zz in (-.72 + 1.44 * i / 10 for i in range(11))]; q = obj('dr', [v for r_ in vs for v in r_], [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(10)], dd, True, H); so = q.modifiers.new('s', 'SOLIDIFY'); so.thickness = .09
     for k in range(3): box('sk', (.5, .03, .22), (x0 + .1 + k * .1, -1.95 - .1 * k, zc - .85 - .1 * k), mat('slide', (.7, .7, .68), .7), .01, jet, (10 * k, 14 * k, 8 * k))
     def open_(t, u):
         for f in fans: f.rotation_euler.x = t * 30
+        for o in bpy.data.objects:
+            if o.name.startswith('sk'): o.hide_render = t < 1.05   # the torn slide shows only once the door is open
         a = out(t, .9, 1.35); H.rotation_euler.z = math.radians(-168 * a + (4 * math.sin(t * 23) if a > .9 else 0)); jet.location = (0, .3 * math.sin(t * 1.1), .3 * math.sin(t * .9)); R.location = (-700 + 75 * t * 1.0, 40, -ALT + .3); near = ease(t, .3, 2.6)
         shot(c, mix((44, -30, 10), (30.5, -9.2, 3.3), near), mix((14, 0, -1), (20.6, -1.8, -.1), near), mix(36, 40, near), roll=.05, shake=.05 * mix(1, .5, near), t=t)
     render_shots(__file__, {'open': (SHOTS['open'], open_)})
