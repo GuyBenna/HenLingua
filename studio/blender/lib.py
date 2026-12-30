@@ -240,7 +240,7 @@ def render_shots(scene_file, shots, draft=None):
         elif d: frames = [int(total * q) for q in (.1, .5, .9)]
         elif n in (os.environ.get('HALF', '') + ',map,fuji,avoid,wave,plug,open,stand,hook').split(','): frames = sorted(set(range(0, total, 2)) | {total - 1})   # slow camera: every second frame, the rest is interpolated
         folder = os.path.join(base, n + ('-draft' if d else '')); os.makedirs(folder, exist_ok=True)
-        for f in frames:
+        for f in (reversed(list(frames)) if os.environ.get('REV') else frames):   # REV=1: a second process works from the end, they meet in the middle
             p = os.path.join(folder, f'{f:04d}.jpg')
             if not d and os.path.exists(p) and os.path.getsize(p) > 5000 and '--force' not in sys.argv: continue
             s.frame_set(f); fn(f / FPS, f / max(1, total - 1)); s.render.filepath = p; bpy.ops.render.render(write_still=True)
