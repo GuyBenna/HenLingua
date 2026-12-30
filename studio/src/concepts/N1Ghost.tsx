@@ -3,7 +3,7 @@ import {AbsoluteFill} from 'remotion';
 import {F} from '../lib/fonts';
 import {word} from '../lib/timeline';
 import {p} from '../lib/anim';
-import {Captions, Flash, Grain, Music, Sfx, Shot, useBeats, Vignette, Voice} from '../lib/ui';
+import {Captions, Flash, Music, Sfx, Shot, useBeats, Vignette, Voice} from '../lib/ui';
 import {Illustration, Label} from '../lib/callout';
 
 const ID = 'n1-ghost', RED = '#FF4A35', GRADE = 'brightness(1.22) contrast(1.08) saturate(1.02)';
@@ -34,7 +34,7 @@ export const N1Ghost: React.FC = () => {
         {card(80, 'דיחוס התא', f >= wrong ? 'rgba(214,40,24,.92)' : null, 'כאן הבעיה')}{card(570, 'תצורת המראה', f >= wrong ? 'rgba(70,78,92,.92)' : null, 'כאן מחפשים')}</>}
       <Label at={B[5].from + 5} out={fuel} y={230} size={50} border="3px solid rgba(80,255,150,.6)"><span style={{color: '#5CF59B', opacity: f % 20 < 12 ? 1 : 0.3}}>●</span> טייס אוטומטי</Label>
       <Label at={fuel} out={none} y={230} size={50} bg="rgba(190,30,15,.85)">הדלק נגמר</Label>
-      <Grain o={0.16} /><Flash at={cut} o={0.35} d={5} />
+      <Flash at={cut} o={0.35} d={5} />
       <Illustration />
       <Captions id={ID} s={{font: F.heebo, size: 116, hot: RED, weight: 900, top: 1300, color: '#F4F1EA'}} />
       <Voice id={ID} />
