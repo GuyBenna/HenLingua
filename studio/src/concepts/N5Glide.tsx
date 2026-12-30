@@ -27,8 +27,8 @@ export const N5Glide: React.FC = () => {
       <Captions id={ID} s={{font: F.heebo, size: 124, hot: '#FFD60A', stroke: 20, strokeColor: '#06101E', top: 1320}} />
       <Voice id={ID} />
       <Music s="mx_race" id={ID} v={0.42} duck={0.55} mute={[[B[6].from - 3, B[6].from + 6]]} />
-      <Sfx at={0} s="power_off" v={0.7} /><Sfx at={2} s="spool_down" v={0.45} /><Sfx at={0} s="bed_wind" v={0.3} len={end} /><Sfx at={word(B[0], 'מי')} s="whoosh" v={0.4} /><Sfx at={B[1].from} s="gust" v={0.5} />
-      {AC.map(([k, , , , l]) => <React.Fragment key={k}><Sfx at={B[l].from - 4} s="whoosh" v={0.5} /><Sfx at={landed(l, k)} s="thud" v={0.75} /></React.Fragment>)}<Sfx at={landed(5, 'glider') + 2} s="right" v={0.5} /><Sfx at={B[6].from} s="boom" v={0.45} /><Sfx at={word(B[6], '1,000')} s="pop" v={0.6} /><Sfx at={word(B[6], 'מייל')} s="pop" v={0.6} rate={1.3} />
+      <Sfx at={0} s="power_off" v={0.45} /><Sfx at={2} s="spool_down" v={0.45} /><Sfx at={0} s="bed_wind" v={0.3} len={end} /><Sfx at={word(B[0], 'מי')} s="whoosh" v={0.4} /><Sfx at={B[1].from} s="gust" v={0.5} />
+      {AC.map(([k, , , , l]) => <React.Fragment key={k}><Sfx at={B[l].from - 4} s="whoosh" v={0.5} /><Sfx at={landed(l, k)} s="thud" v={0.4} /></React.Fragment>)}<Sfx at={landed(5, 'glider') + 2} s="right" v={0.5} /><Sfx at={B[6].from} s="boom" v={0.45} /><Sfx at={word(B[6], '1,000')} s="pop" v={0.6} /><Sfx at={word(B[6], 'מייל')} s="pop" v={0.6} rate={1.3} />
     </AbsoluteFill>
   );
 };
