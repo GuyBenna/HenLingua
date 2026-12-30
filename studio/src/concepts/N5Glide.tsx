@@ -4,6 +4,7 @@ import track from '../data/glide-track.json';
 import {F} from '../lib/fonts';
 import {word} from '../lib/timeline';
 import {p} from '../lib/anim';
+import {Illustration} from '../lib/callout';
 import {Captions, Music, Sfx, Shot, useBeats, Vignette, Voice} from '../lib/ui';
 
 const ID = 'n5-glide', TR = track as unknown as Record<string, [number, number, number]>[];
@@ -22,6 +23,7 @@ export const N5Glide: React.FC = () => {
         if (!q.on) return null; const show = intro ? p(f, 5 + i * 4, 11 + i * 4) : last ? 1 : f >= t0 && (f < (B[l + 1]?.from ?? end) - 2) ? 1 : 0;
         return <div key={k} dir="rtl" style={{position: 'absolute', left: Math.max(130, Math.min(950, q.x)), top: q.y - (intro ? 74 - (i % 2) * -64 : last ? 60 : 130), transform: `translate(-50%,-50%) scale(${1 + (done && !last ? 0.25 * Math.exp(-(f - t1) / 3) : 0)})`, opacity: show, whiteSpace: 'nowrap', fontFamily: F.heebo, fontWeight: 900, fontSize: intro ? 38 : last ? 40 : 84, lineHeight: 1, color: intro || last ? '#0A1220' : '#fff', background: intro || last ? c : undefined, padding: intro || last ? '.2em .45em .26em' : undefined, borderRadius: 14, WebkitTextStroke: intro || last ? undefined : '14px #081020', paintOrder: 'stroke fill'}}>{!intro && !last && <div style={{fontSize: 40, WebkitTextStroke: 0, background: c, color: '#0A1220', borderRadius: 12, padding: '.18em .5em .24em', width: 'max-content', margin: '0 auto 10px'}}>{name}</div>}{intro ? name : <span dir="rtl">{Math.round(km * (last ? 1 : g))} ק״מ</span>}</div>; })}
       {f >= B[1].from && f < B[2].from && <div dir="ltr" style={{position: 'absolute', top: 190, left: 0, right: 0, textAlign: 'center', fontFamily: F.heebo, fontWeight: 900, fontSize: 170, color: '#fff', lineHeight: 1, WebkitTextStroke: '16px #081020', paintOrder: 'stroke fill', transform: `scale(${0.8 + 0.2 * p(f, B[1].from, B[1].from + 6)})`}}>10,000<span style={{fontSize: 70, marginLeft: 16}}>ft</span></div>}
+      <Illustration />
       <Captions id={ID} s={{font: F.heebo, size: 124, hot: '#FFD60A', stroke: 20, strokeColor: '#06101E', top: 1320}} />
       <Voice id={ID} />
       <Music s="mx_race" id={ID} v={0.42} duck={0.55} mute={[[B[6].from - 3, B[6].from + 6]]} />
