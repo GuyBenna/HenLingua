@@ -21,7 +21,7 @@ export const N3Blade: React.FC = () => {
       <Vignette a={0.5} bottom={0.55} />
       <Callout at={word(B[1], 'מטען') + 26} out={B[2].from - 2} from={[508, 1165]} to={[392, 940]} side="l" text="מטען נפץ" c={ORG} size={56} />
       <Label at={word(B[2], 'מהירות')} out={B[3].from} y={230} size={60} bg="rgba(8,12,20,.78)" border={`3px solid ${ORG}`} font={F.plex}>קצה הלהב: מעל מאך 1</Label>
-      <Callout at={word(B[3], 'חייבת') - 3} out={B[4].from - 2} from={[600, 1050]} to={[720, 1160]} text="טבעת בלימה" c={ORG} size={52} />
+      <Callout at={word(B[3], 'חייבת') - 3} out={B[4].from - 2} from={[648, 1248]} to={[716, 1120]} text="טבעת בלימה" c={ORG} size={46} />
       <Label at={word(B[5], '2018')} out={B[6].from} y={230} size={56} bg="rgba(8,12,20,.78)" font={F.plex}>סאות׳ווסט 1380</Label>
       <Flash at={rel} d={8} c="#FFE0B0" o={0.95} /><Flash at={hit} d={6} c="#FFD9A0" o={0.6} />
       <Illustration />
