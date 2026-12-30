@@ -49,7 +49,9 @@ for k, km, off, sc, col, ln in FL:
     else: o = glider('gl'); ctr = 3
     for ch in o.children: ch.location.x -= ctr
     o.scale = (sc,) * 3; n = 90; pts = [pos(km * i / n, off) + Vector((0, 0, .06 + (ALT * (1 - i / n)) * VE)) for i in range(n + 1)]; cm = mat('cur' + k, col, 1, emit=.9, alpha=.34); lm = mat('lin' + k, col, .5, emit=2.2)
-    cur = [obj('cu', [pts[i], pts[i + 1], (*pts[i + 1].xy, .05), (*pts[i].xy, .05)], [(0, 1, 2, 3)], cm, False) for i in range(n)]; lin = [tube('ln', [pts[i], pts[i + 1]], .11, lm, res=2) for i in range(n)]; pin = lathe('pin', [(.02, .01), (.02, .9), (.1, .9), (.1, .62), (.14, .6)], lm, 40, 'Z'); pin.location = (*pts[-1].xy, 0.05); AC[k] = dict(o=o, pts=pts, cur=cur, lin=lin, pin=pin, km=km, off=off, ln=ln, n=n)
+    cur = [obj('cu', [pts[i], pts[i + 1], (*pts[i + 1].xy, .05), (*pts[i].xy, .05)], [(0, 1, 2, 3)], cm, False) for i in range(n)]; lin = [tube('ln', [pts[i], pts[i + 1]], .11, lm, res=2) for i in range(n)]; pin = lathe('pin', [(.02, .01), (.02, .9), (.1, .9), (.1, .62), (.14, .6)], lm, 40, 'Z'); pin.location = (*pts[-1].xy, 0.05)
+    for x in cur + lin: x.visible_shadow = False   # the paths are graphics, only the aircraft cast shadows
+    AC[k] = dict(o=o, pts=pts, cur=cur, lin=lin, pin=pin, km=km, off=off, ln=ln, n=n)
 def place(k, f):
     a = AC[k]; f = clamp(f); x = f * a['n']; i = min(a['n'] - 1, int(x)); p = a['pts'][i].lerp(a['pts'][i + 1], x - i); d = f * a['km']; a['o'].location = p + Vector((0, 0, .5)); hd = heading(d, a['off']); a['o'].rotation_euler = (0, math.radians(2 + 10 * (k == 'shuttle')) * (1 if f < 1 else 0) * -1, hd - math.pi)
     for j in range(a['n']): v = j < x - .5; a['cur'][j].hide_render = a['lin'][j].hide_render = not v

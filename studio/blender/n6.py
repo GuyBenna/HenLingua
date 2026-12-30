@@ -30,15 +30,15 @@ def wave_scene():
         X, Y = np.meshgrid(xs, ys); h = 1.75 * np.exp(-(X / 1.55) ** 2) * (1 + .16 * np.sin(Y * 1.1) + .1 * np.sin(Y * 2.7 + 1)); n = sum(np.sin(X * f * a + Y * f * b + p) / f for f, a, b, p in ((2, .8, .6, 1), (3.3, -.5, .9, 2), (5.1, .9, -.4, 3), (8.3, .3, 1, 4), (13, -.8, .6, 5), (21, .7, .7, 6), (34, -.6, .8, 0))); return np.maximum(h * (1 + .28 * n) + .05 * n, -.05) + .02 * n
     terrain(fn, 360, 420, 16, 14, rock('rk', .80, 2.1)); H = lambda x, z0: z0 + (1.75 * math.exp(-(x / 1.55) ** 2) * math.exp(-(z0 - 0) * .16) if x < 0 else 1.75 * math.exp(-z0 * .16) * math.exp(-x * .085) * math.cos(x * 1.02))
     for i, (x, y, q) in enumerate(((6.2, .6, 1.45), (6.6, 9.5, 1.3), (13.2, 3, 1.1))): lens('ln', (x, y, 4.5 if x < 10 else 4.3), (1.75 * q, 2.5 * q, .44 * q), i)
-    LN = [(1.75 + .62 * k, y) for y in (-1.2, 1.4) for k in range(5)]; sm = mat('st', (.35, .80, 1), .5, emit=2.6); th = mat('stt', (.6, .85, 1), .5, emit=.6, alpha=.28); DS = []
+    LN = [(1.75 + .62 * k, y) for y in (.2,) for k in range(5)]; sm = mat('st', (.35, .80, 1), .5, emit=2.6); th = mat('stt', (.6, .85, 1), .5, emit=.6, alpha=.28); DS = []
     for z0, y in LN:
-        pts = [(x, y, H(x, z0)) for x in [-9 + 24 * i / 120 for i in range(121)]]; tube('l', pts, .010, th, res=2)
-        for k in range(5): DS.append((z0, y, k * 4.8 + (z0 * 7.3 + y * 3.1) % 4.8, tube('d', [(0, 0, 0), (1, 0, 0)], .034, sm, res=2)))
+        pts = [(x, y, H(x, z0)) for x in [-9 + 24 * i / 120 for i in range(121)]]; tube('l', pts, .014, th, res=2)
+        for k in range(5): DS.append((z0, y, k * 4.8 + (z0 * 7.3 + y * 3.1) % 4.8, tube('d', [(0, 0, 0), (1, 0, 0)], .038, sm, res=2)))
     def flow(t):
         for z0, y, o0, o in DS:
             x = -9 + (o0 + t * 3.4) % 24; o.data.splines[0].points[0].co = (x, y, H(x, z0), 1); o.data.splines[0].points[1].co = (x + .55, y, H(x + .55, z0), 1)
     rm = mat('rot', (1, .07, .01), .5, emit=2.4); RT = []; RX, RZ = 6.15, 1.35
-    for y in (-1.8, 2.0):
+    for y in (-.9,):
         for k in range(3): RT.append((y, k, tube('r', [(0, 0, 0)] * 26, .045, rm, res=2), cyl('ah', .15, .3, (0, 0, 0), rm, r2=0.0, seg=16)))
     def rotor_(t, amt):
         for y, k, o, a in RT:
@@ -56,16 +56,19 @@ def fuji_scene():
     s = reset(6, 3, exposure=.12, look='AgX - Punchy'); day(); c = camera(42); Z = 11; la, lo = 35.3606, 138.7274; cx, cy = merc(la, lo, Z); KM = 40075 * math.cos(math.radians(la)) / 2 ** Z; x0, y0 = int(cx) - 1, int(cy) - 1; D = dem(Z, x0, x0 + 2, y0, y0 + 2)
     def fn(xs, ys):
         px = ((cx - x0) * 256 + xs / KM * 256).clip(0, D.shape[1] - 2); py = ((cy - y0) * 256 - ys / KM * 256).clip(0, D.shape[0] - 2); X, Y = np.meshgrid(px, py); i, j = X.astype(int), Y.astype(int); u, v = X - i, Y - j; return ((D[j, i] * (1 - u) + D[j, i + 1] * u) * (1 - v) + (D[j + 1, i] * (1 - u) + D[j + 1, i + 1] * u) * v) / 1000 * 1.35
-    terrain(fn, 440, 440, 15.5, 15.5, rock('fj', .62, 5.0)); plane('far', 400, 400, (0, 0, .2), mat('fr', (.07, .10, .08), 1)); jet, fans, _ = airliner('boac', jet_texture('boac', top=(238, 238, 236), belly=(150, 155, 165), stripe=(12, 24, 70)), tail=(.012, .03, .12), winglets=False, slim=True); J = empty('J'); jet.parent = J; jet.location = (-16, 0, 0); J.scale = (.095,) * 3
-    wm = mat('wv', (1, .15, .03), .5, emit=1.5); LN = []; H = lambda x, z0: z0 + .75 * math.exp(-abs(x - 5) * .07) * math.sin((x - 2.5) * 1.15) * (1 if x > 2.5 else 0)
-    for y in (-4.2, -2.6, 0, 2.6):
-        for z0 in (4.4, 5.2, 6.0):
-            for k in range(4): LN.append((y, z0, k * 5 + (y * 2.7 + z0) % 5, tube('w', [(0, 0, 0)] * 14, .032, wm, res=2)))
+    terrain(fn, 440, 440, 15.5, 15.5, rock('fj', .62, 5.0)); plane('far', 400, 400, (0, 0, .2), mat('fr', (.30, .42, .52), 1)); jet, fans, _ = airliner('boac', jet_texture('boac', top=(238, 238, 236), belly=(150, 155, 165), stripe=(12, 24, 70)), tail=(.012, .03, .12), winglets=False, slim=True); J = empty('J'); jet.parent = J; jet.location = (-16, 0, 0); J.scale = (.095,) * 3
+    wm = mat('wv', (1, .15, .03), .5, emit=1.5); LN = []; H = lambda x, z0: z0 + .85 * math.exp(-(z0 - 5) * .22) * (math.exp(-(x / 1.7) ** 2) if x < 0 else math.exp(-x * .05) * math.cos(x * 1.12))   # crest over the summit, then a lee wave
+    tm = mat('wvt', (1, .45, .25), .5, emit=.7, alpha=.35)
+    for y in (0,):
+        for z0 in (4.75, 5.25, 5.8, 6.4, 7.05):
+            tube('wt', [(q, y, H(q, z0)) for q in [-9 + 24 * i / 120 for i in range(121)]], .012, tm, res=2)
+            for k in range(3): LN.append((y, z0, k * 8 + (y * 2.7 + z0 * 5.1) % 8, tube('w', [(0, 0, 0)] * 22, .034, wm, res=2)))
+    for o in bpy.data.objects:
+        if o.name.startswith('w') or o.parent: o.visible_shadow = False   # a shadow of the jet on the slope would make it look like a toy
     def fuji(t, u):
         for y, z0, o0, o in LN:
-            x = -4 + (o0 + t * 4.2) % 20
-            for i, p in enumerate(o.data.splines[0].points): q = x + i * .09; p.co = (q, y, H(q, z0) + (0 if q > 0 else 0), 1)
-            o.hide_render = x < 1.2
+            x = -9 + (o0 + t * 4.2) % 24
+            for i, p in enumerate(o.data.splines[0].points): q = x + i * .09; p.co = (q, y, H(q, z0), 1)
         x = 9.4 - 5.0 * u; k = ease(u, .35, .8); J.location = (x, -3.4, 5.15 + .32 * k * math.sin(t * 7)); J.rotation_euler = (math.radians(16 * k * math.sin(t * 5.3)), math.radians(9 * k * math.sin(t * 7 + 1)), 0); shot(c, mix((14.5, -15.0, 5.6), (12.0, -11.6, 5.3), ease(u)), mix((2.4, 0, 3.0), (3.6, 0, 3.7), ease(u)), 38, shake=.02 * k, t=t)
     render_shots(__file__, {'fuji': (SHOTS['fuji'], fuji)})
 if {'wave', 'rotor', 'avoid'} & set(want): wave_scene()
