@@ -3,7 +3,7 @@ scene/shot@17-54 makes a half-speed clip of those frames: <scene>-<shot>-slow.mp
 Shots rendered on every second frame are filled in with motion-compensated interpolation. -> public/3d/<scene>-<shot>.mp4"""
 import os, sys, glob, subprocess, shutil, tempfile
 H = os.path.dirname(os.path.abspath(__file__)); SRC, OUT = f'{H}/../out/3d', f'{H}/../public/3d'; os.makedirs(OUT, exist_ok=True)
-LIFT = {'n3/walk': 'eq=gamma=1.5:contrast=1.08:saturation=1.15,'}   # shots that came out too dark for a phone
+LIFT = {'n3/walk': 'eq=gamma=1.5:contrast=1.08:saturation=1.15,', **{f'n2/{s}': 'eq=gamma=1.35:contrast=1.1:saturation=1.1,' for s in ('plug', 'equal')}}   # shots that came out too dark for a phone
 for d in sys.argv[1:] or [os.path.relpath(x[:-5], SRC) for x in sorted(glob.glob(f'{SRC}/*/*/done'))]:
     d, _, cut = d.partition('@')
     if cut:

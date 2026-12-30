@@ -19,7 +19,7 @@ export const N2Door: React.FC = () => {
       <Shot src="n2-gauge" from={B[6].from} to={end} filter={POP} />
       <Vignette a={0.35} bottom={0.42} />
       {n > 0 && f < B[3].from && <div dir="ltr" style={{position: 'absolute', top: 190, left: 0, right: 0, textAlign: 'center', fontFamily: F.heebo, fontWeight: 900, fontSize: 210, lineHeight: 1, color: n === 6 ? YEL : '#fff', WebkitTextStroke: '18px #0A0F1A', paintOrder: 'stroke fill', transform: `scale(${1 + 0.22 * Math.exp(-(f - last) / 3)})`}}>{(n * 1.5).toFixed(1).replace('.0', '')}<span style={{fontSize: 96, marginLeft: 22}}>טון</span></div>}
-      {f >= B[3].from + 14 && f < B[4].from && <><Label at={B[3].from + 14} out={B[4].from} y={330} size={50} bg="#1F6FE5">בחוץ: לחץ נמוך</Label><Label at={B[3].from + 18} out={B[4].from} y={1120} size={50} bg="#E8480C">בתוך התא: לחץ גבוה</Label></>}
+      {f >= B[3].from + 14 && f < B[4].from && <><Label at={B[3].from + 14} out={B[4].from} y={330} size={50} bg="#1F6FE5">בחוץ: לחץ נמוך</Label><Label at={B[3].from + 18} out={B[3].from + 52} y={1180} size={50} bg="#E8480C">בתוך התא: לחץ גבוה</Label></>}
       <Label at={word(B[4], '2023')} out={B[5].from} y={200} size={54} bg="rgba(8,12,20,.78)">דאגו, מאי 2023</Label>
       <Label at={B[5].from + 10} out={B[6].from} y={330} size={54} bg="#118A4A">לחץ שווה</Label>
       <Flash at={B[4].from + 22} d={5} o={0.5} />
