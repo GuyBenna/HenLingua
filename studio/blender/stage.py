@@ -1,6 +1,6 @@
 """The stage for the p-series: a real aircraft close to the camera, the real country underneath. 1 unit = 1 km, true scale."""
 from earth import *
-from models import load, tune, mats_of, SPEC
+from models import load, tune, mats_of, SPEC, DIR
 from bpy_extras.object_utils import world_to_camera_view
 BOX.update(galil=(35.15, 32.55, 35.85, 33.35), center=(34.55, 31.70, 35.30, 32.55), negev=(34.35, 29.35, 35.75, 31.65), nyc=(-74.30, 40.50, -73.72, 41.05))
 RW, RH = 1080, 1920
@@ -44,7 +44,7 @@ def craft(kind, scale=.001, flame=True):
     elif kind == 'b737':
         for o in list(M):
             lo, hi = _bounds(o)
-            if hi[2] < -3.7 and lo[2] < -4.7 and (hi[0] < 1.7 or lo[0] > 7) and max(hi - lo) < 3.5: M.remove(o); bpy.data.objects.remove(o)
+            if o.name.startswith('Component#13') or hi[2] < -3.7 and lo[2] < -4.7 and (hi[0] < 1.7 or lo[0] > 7) and max(hi - lo) < 3.5: M.remove(o); bpy.data.objects.remove(o)
         white, navy, teal = (.82, .83, .85), (.012, .035, .11), (.0, .30, .42)
         for o in M:
             for i, m in enumerate(o.data.materials):

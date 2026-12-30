@@ -5,6 +5,9 @@ import sys, os, re, math, numpy as np; from PIL import Image; from scipy import 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tex', 'clouds'); os.makedirs(OUT, exist_ok=True)
 def noise(rng, shape, cell):
     g = rng.random([max(3, int(math.ceil(s / cell)) + 3) for s in shape]).astype('f4'); z = nd.zoom(g, [(s / cell + 1) * 1.0 / (q - 1) * (q - 1) / (s / cell + 1) * cell for s, q in zip(shape, g.shape)], order=2, prefilter=False); return z[:shape[0], :shape[1], :shape[2]] - .5
+def edges(n, w, rng):
+    """soft fade at both ends, so a card never shows its frame"""
+    x = np.arange(n) / (n - 1); q = np.clip(np.minimum(x, 1 - x) / w, 0, 1); return q * q * (3 - 2 * q)
 def build(name):
     kind, seed = re.match(r'([a-z]+)(\d+)', name).groups(); rng = np.random.default_rng(int(seed) * 7 + dict(cu=1, tcu=2, wall=3, wisp=4)[kind]); X, Y, Z = dict(cu=(720, 300, 420), tcu=(560, 320, 760), wall=(900, 260, 460), wisp=(800, 160, 300))[kind]; h = 2; sh = (X // h, Y // h, Z // h); sdf = np.full(sh, 60., 'f4'); S = []
     cx, cy = X / 2, Y / 2
@@ -42,5 +45,5 @@ def build(name):
     L1 = soft(light(.95, .75), 1.15); out.append((L1 * w).sum(1) / norm); del L1      # sun: from the left, above, in front
     L2 = soft(np.cumsum(D[:, ::-1], 1)[:, ::-1] - D, .8); out.append((L2 * w).sum(1) / norm); del L2      # from behind
     L3 = soft(nd.uniform_filter(light(0, 0), (21, 21, 1)), .28) * .75 + .25 * np.clip(zz / Z * 1.3, 0, 1); out.append((L3 * w).sum(1) / norm); del L3
-    I = np.stack([np.sqrt(np.clip(o, 0, 1)) for o in out] + [np.clip(A * 1.02 - .01, 0, 1)], -1); I = nd.gaussian_filter(I, (.6, .6, 0)); Image.fromarray((I.transpose(1, 0, 2)[::-1] * 255 + .5).astype('u1'), 'RGBA').save(f'{OUT}/{name}.png'); print(name, I.shape, flush=True)
+    I = np.stack([np.sqrt(np.clip(o, 0, 1)) for o in out] + [np.clip(A * 1.02 - .01, 0, 1)], -1); I = nd.gaussian_filter(I, (.6, .6, 0)); I[..., 3] *= edges(I.shape[0], .16 if kind in ('wall', 'wisp') else .05, rng)[:, None] * edges(I.shape[1], .06, rng)[None, :]; Image.fromarray((I.transpose(1, 0, 2)[::-1] * 255 + .5).astype('u1'), 'RGBA').save(f'{OUT}/{name}.png'); print(name, I.shape, flush=True)
 for n in sys.argv[1:]: build(n)
