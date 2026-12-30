@@ -13,5 +13,5 @@ export const Label: React.FC<{at: number; out: number; y: number; children: Reac
   return <div dir="rtl" style={{position: 'absolute', top: y, left: x, transform: `translate(-50%,${(1 - q) * -26}px)`, opacity: q, background: bg, color: c, fontFamily: font, fontWeight: 800, fontSize: size, lineHeight: 1.1, padding: '.28em .6em .34em', borderRadius: 999, whiteSpace: 'nowrap', border}}>{children}</div>;
 };
 /** Rendered scenes are marked as illustration, never passed off as footage. */
-export const Illustration: React.FC<{y?: number}> = ({y = 150}) => <div dir="rtl" style={{position: 'absolute', top: y, right: 60, fontFamily: F.assistant, fontWeight: 600, fontSize: 30, color: 'rgba(255,255,255,.62)', textShadow: '0 1px 6px rgba(0,0,0,.6)'}}>המחשה</div>;
+export const Illustration: React.FC<{y?: number}> = ({y = 150}) => <div dir="rtl" style={{position: 'absolute', top: y - 8, right: 46, fontFamily: F.assistant, fontWeight: 600, fontSize: 30, lineHeight: 1, padding: '7px 14px 10px', borderRadius: 20, background: 'rgba(6,10,18,.38)', color: 'rgba(255,255,255,.85)'}}>המחשה</div>;
 export const Pic: React.FC<{s: string; style?: React.CSSProperties}> = ({s, style}) => <Img src={staticFile(`img/${s}`)} style={{position: 'absolute', ...style}} />;

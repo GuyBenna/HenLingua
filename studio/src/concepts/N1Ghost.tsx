@@ -20,14 +20,15 @@ export const N1Ghost: React.FC = () => {
       <Shot src="n1-top" from={B[1].from} to={B[2].from} filter={GRADE} />
       <Shot src="n1-knob" from={B[2].from} to={B[3].from} filter={GRADE} />
       <Shot src="n1-pilots" from={B[3].from} to={B[4].from} filter={GRADE} />
-      <Shot src="n1-slump" from={B[4].from} to={B[5].from} filter={`${GRADE} blur(${(fade * 16).toFixed(1)}px) brightness(${(1 - fade * 0.75).toFixed(2)})`} />
+      <Shot src="n1-slump" from={B[4].from} to={B[5].from} filter={`${GRADE} blur(${(5 + fade * 14).toFixed(1)}px) brightness(${(1 - fade * 0.75).toFixed(2)})`} />
       <Shot src="n1-alone" from={B[5].from} to={B[6].from} filter={`${GRADE} brightness(${(1 - dead * 0.62).toFixed(2)}) saturate(${(1 - dead * 0.8).toFixed(2)})`} />
       <Shot src="n1-mask" from={B[6].from} to={end} filter={GRADE} />
+      {f >= B[4].from && f < B[5].from && <AbsoluteFill style={{background: `radial-gradient(${(95 - fade * 60).toFixed(0)}% ${(62 - fade * 38).toFixed(0)}% at 46% 36%, transparent 30%, rgba(0,0,0,.93) 100%)`}} />}
       <Vignette a={0.5} bottom={0.5} />
-      {f >= B[1].from && f < B[2].from && <svg width={1080} height={1920} style={{position: 'absolute'}}>
-        <path d="M540,1240 V270" stroke="#fff" strokeWidth={5} strokeDasharray="4 22" strokeLinecap="round" opacity={0.55 * p(f, B[1].from + 4, B[1].from + 14)} />
-        {([[1240, 'לרנקה'], [262, 'אתונה']] as const).map(([y, t], i) => <g key={t} opacity={p(f, B[1].from + 4 + i * 8, B[1].from + 12 + i * 8)}><circle cx={540} cy={y} r={13} fill={RED} /><text x={585} y={y + 17} fill="#fff" fontFamily="Heebo" fontWeight={800} fontSize={50} direction="rtl" textAnchor="end">{t}</text></g>)}</svg>}
-      <Label at={word(B[1], 'אוגוסט')} out={B[2].from} y={170} x={250} size={44} font={F.heebo}>הליוס 522</Label>
+      {f >= B[1].from && f < B[2].from && (() => { const go = p(f, B[1].from + 6, B[2].from + 30, (x) => x), y = 1130 - 760 * go; return <svg width={1080} height={1920} style={{position: 'absolute', opacity: p(f, B[1].from + 2, B[1].from + 8)}}>
+        <rect x={56} y={318} width={16} height={864} rx={8} fill="rgba(6,12,22,.7)" /><path d="M64,1170 V330" stroke="rgba(255,255,255,.55)" strokeWidth={5} strokeDasharray="3 20" strokeLinecap="round" /><path d={`M64,1170 V${y}`} stroke={RED} strokeWidth={9} strokeLinecap="round" /><circle cx={64} cy={y} r={17} fill="#fff" stroke={RED} strokeWidth={7} />
+        {([[1170, 'לרנקה'], [330, 'אתונה']] as const).map(([cy, name]) => <g key={name}><circle cx={64} cy={cy} r={13} fill={RED} /><rect x={96} y={cy - 38} width={176} height={76} rx={38} fill="rgba(6,12,22,.78)" /><text x={184} y={cy + 17} fill="#fff" fontFamily="Heebo" fontWeight={800} fontSize={48} textAnchor="middle">{name}</text></g>)}</svg>; })()}
+      <Label at={word(B[1], 'אוגוסט')} out={B[2].from} y={190} x={540} size={56} font={F.heebo}>הליוס 522</Label>
       {f >= same && f < B[4].from && <>
         <svg width={1080} height={400} style={{position: 'absolute', top: 210}}>{Array.from({length: 23}, (_, i) => { const h = (24 + 90 * Math.abs(Math.sin(i * 1.7 + f * 0.9)) * (f % 13 < 8 ? 1 : 0.12)) * p(f, same, same + 6); return <rect key={i} x={540 + (i - 11) * 24 - 6} y={95 - h / 2} width={12} height={h} rx={6} fill={RED} />; })}</svg>
         {card(80, 'דיחוס התא', f >= wrong ? 'rgba(214,40,24,.92)' : null, 'כאן הבעיה')}{card(570, 'תצורת המראה', f >= wrong ? 'rgba(70,78,92,.92)' : null, 'כאן מחפשים')}</>}

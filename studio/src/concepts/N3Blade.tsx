@@ -12,7 +12,8 @@ export const N3Blade: React.FC = () => {
     <AbsoluteFill style={{background: '#000'}}>
       <Shot src="n3-hook" from={0} to={B[1].from} filter={G} />
       <Shot src="n3-charge" from={B[1].from} to={B[2].from} filter={G} />
-      <Shot src="n3-release" from={B[2].from} to={B[3].from} filter={G} kick={[rel]} />
+      <Shot src="n3-release" from={B[2].from} to={rel} filter={G} />
+      <Shot src="n3-release-slow" from={rel} to={B[3].from} filter={G} kick={[rel]} />
       <Shot src="n3-ring" from={B[3].from} to={B[4].from} filter={G} kick={[hit]} />
       <Shot src="n3-stand" from={B[4].from} to={B[5].from} filter={G} />
       <Shot src="n3-crack" from={B[5].from} to={B[6].from} filter={G} />
