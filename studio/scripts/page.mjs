@@ -5,7 +5,8 @@ import {execFileSync} from 'node:child_process';
 const ids = JSON.parse(readFileSync('src/data/episodes.json', 'utf8')).map((e) => e.id), len = {};
 mkdirSync('out/page', {recursive: true});
 for (const id of ids) {
-  for (const x of ['mp4', 'jpg']) copyFileSync(`out/${id}.${x}`, `out/page/${id}.${x}`);
+  copyFileSync(`out/${id}.jpg`, `out/page/${id}.jpg`);
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', `out/${id}.mp4`, '-vf', 'scale=720:-2', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-c:a', 'copy', '-movflags', '+faststart', `out/page/${id}.mp4`]);   // light copy for phones, the full file stays in out/
   len[id] = Math.round(+execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', `out/${id}.mp4`], {encoding: 'utf8'}));
 }
 const md = readFileSync('../docs/research.md', 'utf8').replace(/^# .*$/m, '## המחקר');
