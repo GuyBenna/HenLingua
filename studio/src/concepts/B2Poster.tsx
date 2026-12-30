@@ -93,7 +93,7 @@ export const B2Poster: React.FC = () => {
   return (
     <AbsoluteFill style={{background: BG[n]}}>
       <svg width={1080} height={1920}>
-        <defs><filter id="grain2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={Math.floor(f / 4)} /><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .08  0 0 0 0 .2  0 0 0 .24 -.03" /></filter></defs>
+        <defs><filter id="grain2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={3} /><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .08  0 0 0 0 .2  0 0 0 .24 -.03" /></filter></defs>
         <g transform={`translate(${(1 - Math.min(1, t0 / 8)) * 0},0)`}>{scene}</g>
         {n !== 6 && <rect x={0} y={1320} width={1080} height={600} fill={BG[n]} />}
         {B.map((b) => wipe(b.i))}
