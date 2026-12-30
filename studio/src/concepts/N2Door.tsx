@@ -26,8 +26,8 @@ export const N2Door: React.FC = () => {
       <Illustration />
       <Captions id={ID} s={{font: F.heebo, size: 128, hot: YEL, active: '#fff', stroke: 22, strokeColor: '#080B12', top: 1290}} />
       <Voice id={ID} />
-      <Music s="mx_play" id={ID} v={0.85} duck={0.6} mute={[[B[1].from - 5, B[1].from + 16], [B[4].from + 18, B[4].from + 34]]} />
-      <Sfx at={0} s="bed_jet" v={0.2} len={B[2].from} /><Sfx at={2} s="whoosh" v={0.4} /><Sfx at={word(B[0], 'בידית')} s="clank" v={0.35} /><Sfx at={B[1].from} s="thud" v={0.8} />{[14, 30].map((x) => <Sfx key={x} at={B[1].from + x} s="clank" v={0.4} rate={0.8} />)}
+      <Music s="mx_play" id={ID} v={0.85} duck={0.6} mute={[[0, 20], [B[1].from - 5, B[1].from + 16], [B[4].from + 18, B[4].from + 34]]} />
+      <Sfx at={0} s="bed_jet" v={0.1} len={B[2].from} /><Sfx at={word(B[0], 'בידית')} s="clank" v={0.35} /><Sfx at={B[1].from} s="thud" v={0.8} />{[14, 30].map((x) => <Sfx key={x} at={B[1].from + x} s="clank" v={0.4} rate={0.8} />)}
       {land.map((x, i) => <Sfx key={x} at={x} s="thud" v={0.85} rate={1 - i * 0.05} />)}<Sfx at={word(B[2], 'רכבים')} s="right" v={0.25} />
       <Sfx at={B[3].from} s="whoosh" v={0.45} /><Sfx at={B[3].from + 36} s="thud" v={0.8} /><Sfx at={B[3].from + 56} s="hiss" v={0.25} />
       <Sfx at={B[4].from} s="bed_wind" v={0.35} len={B[5].from - B[4].from} /><Sfx at={B[4].from + 22} s="explode" v={0.5} rate={1.5} /><Sfx at={B[4].from + 24} s="gust" v={0.8} /><Sfx at={B[5].from} s="whoosh_low" v={0.4} /><Sfx at={word(B[5], 'משתחרר')} s="pop" v={0.7} /><Sfx at={B[6].from} s="spool_down" v={0.18} rate={1.3} /><Sfx at={B[6].from + 55} s="right" v={0.5} />

@@ -33,7 +33,7 @@ export const N6Clouds: React.FC = () => {
       <Voice id={ID} />
       <Music s="mx_quiz" id={ID} v={0.9} duck={0.6} to={cut} fade={1} /><Music s="mx_dark" id={ID} v={1} duck={0.65} from={cut + 6} />
       <Sfx at={0} s="whoosh" v={0.5} /><Sfx at={4} s="whoosh" v={0.35} rate={1.2} />{[0, 1, 2].map((i) => <Sfx key={i} at={go + i * 24} s="beep" v={0.55} />)}<Sfx at={go + 72} s="beep_hi" v={0.6} /><Sfx at={cut} s="boom" v={0.7} /><Sfx at={cut + 3} s="right" v={0.45} />
-      <Sfx at={B[2].from} s="bed_wind" v={0.45} len={end - B[2].from} /><Sfx at={B[2].from} s="gust" v={0.5} /><Sfx at={B[3].from} s="whoosh_low" v={0.6} /><Sfx at={word(B[3], 'הרוטור')} s="drop" v={0.6} /><Sfx at={B[4].from} s="bed_jet" v={0.25} len={B[5].from - B[4].from} /><Sfx at={word(B[4], 'פירקו')} s="rip" v={0.55} /><Sfx at={word(B[4], 'פירקו')} s="boom" v={0.7} /><Sfx at={B[5].from} s="whoosh" v={0.4} /><Sfx at={B[5].from} s="bed_prop" v={0.2} len={end - B[5].from} />
+      <Sfx at={B[2].from} s="bed_wind" v={0.45} len={end - B[2].from} /><Sfx at={B[2].from} s="gust" v={0.5} /><Sfx at={B[3].from} s="whoosh_low" v={0.6} /><Sfx at={word(B[3], 'הרוטור') + 10} s="drop" v={0.4} /><Sfx at={B[4].from} s="bed_jet" v={0.25} len={B[5].from - B[4].from} /><Sfx at={word(B[4], 'פירקו')} s="rip" v={0.3} /><Sfx at={word(B[4], 'פירקו')} s="boom" v={0.35} /><Sfx at={B[5].from} s="whoosh" v={0.4} /><Sfx at={B[5].from} s="bed_prop" v={0.2} len={end - B[5].from} />
     </AbsoluteFill>
   );
 };
