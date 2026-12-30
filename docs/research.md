@@ -14,8 +14,8 @@
 
 | רפרנס | מה לומדים ממנו |
 |---|---|
-| Zack D. Films, "How Plane Oxygen Masks Work" | 29 שניות, הדמיית תלת־ממד, שאלה אחת. כ־21.5 מיליון צפיות לפי [מעקב חיצוני](https://socialcounts.org/youtube-video-analytics/--jz7k19d90) |
-| 74 Gear | טייס פעיל שמסביר. האמינות באה מהמקצוע |
+| <bdi dir="ltr">Zack D. Films, "How Plane Oxygen Masks Work"</bdi> | 29 שניות, הדמיית תלת־ממד, שאלה אחת. כ־21.5 מיליון צפיות לפי [מעקב חיצוני](https://socialcounts.org/youtube-video-analytics/--jz7k19d90) |
+| <bdi dir="ltr">74 Gear</bdi> | טייס פעיל שמסביר. האמינות באה מהמקצוע |
 | [Airspace](https://www.youtube.com/@AirspaceVideos/videos) | תאונות ומערכות בהנפשה מדויקת |
 | [הטייסת](https://podcastim.org.il/%D7%94%D7%98%D7%99%D7%99%D7%A1%D7%AA/), פודקאסט של אדוה עמיר | יש קהל ישראלי לסיפורי תעופה, כולל פרק על טיסה 143 |
 | [הטייס האוטומטי](https://www.maariv.co.il/economy/israel/article-952876), מעריב | מדור תעופה קבוע בעיתונות הישראלית |
