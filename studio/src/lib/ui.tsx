@@ -1,13 +1,15 @@
 import React from 'react';
-import {AbsoluteFill, Audio, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Beat, beats, length, Word} from './timeline';
 import {mix, p, rand} from './anim';
 
 /** Narration for the whole episode. */
 export const Voice: React.FC<{id: string}> = ({id}) => <>{beats(id).map((b) => <Sequence key={b.i} from={b.at} name={`קריינות ${b.i + 1}`}><Audio src={staticFile(`vo/${id}/${b.i}.mp3`)} /></Sequence>)}</>;
-export const Sfx: React.FC<{at: number; s: string; v?: number; rate?: number; len?: number}> = ({at, s, v = 0.5, rate = 1, len}) => (
-  <Sequence from={Math.max(0, Math.round(at))} durationInFrames={len} name={s}><Audio src={staticFile(`sfx/${s}.wav`)} volume={v} playbackRate={rate} /></Sequence>
-);
+/** One sound effect. It steps back while someone is speaking, so a hit never eats a word. */
+export const Sfx: React.FC<{at: number; s: string; v?: number; rate?: number; len?: number}> = ({at, s, v = 0.5, rate = 1, len}) => {
+  const B = beats(useVideoConfig().id), from = Math.max(0, Math.round(at)), talk = (f: number) => B.some((b) => f >= b.at - 1 && f < b.at + b.voice - 2);
+  return <Sequence from={from} durationInFrames={len} name={s}><Audio src={staticFile(`sfx/${s}.wav`)} volume={(f) => v * (talk(f + from) ? 0.6 : 1)} playbackRate={rate} /></Sequence>;
+};
 /** Music: drops under the voice, lifts in the gaps, and can stop dead for a beat (mute ranges). */
 export const Music: React.FC<{s: string; id: string; v?: number; duck?: number; from?: number; to?: number; mute?: [number, number][]; fade?: number}> = ({s, id, v = 0.4, duck = 0.5, from = 0, to, mute = [], fade = 3}) => {
   const end = to ?? length(id), d = Math.max(2, end - from), B = beats(id);

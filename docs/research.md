@@ -106,7 +106,7 @@
 
 - 28 באפריל 1988, 24,000 רגל. נתלשו כ־5.5 מטרים (18 רגל) מהגג. 95 אנשים במטוס, דיילת אחת נהרגה, 94 ניצלו ([FAA](https://www.faa.gov/lessons_learned/transport_airplane/accidents/N73711), [NTSB](https://www.ntsb.gov/investigations/pages/dca88ma054.aspx)).
 - 89,680 מחזורים ב־35,496 שעות ([FAA](https://www.faa.gov/lessons_learned/transport_airplane/accidents/N73711), [Wikipedia](https://en.wikipedia.org/wiki/Aloha_Airlines_Flight_243)).
-- הקצינה הראשונה ראתה "שמיים כחולים" במקום תקרת המחלקה הראשונה. הציטוט הגיע מ־[ASN](https://aviation-safety.net/wikibase/326559), לא מהדוח המקורי.
+- הקברניט הביט לאחור: דלת הקוקפיט נעלמה, ובמקום תקרת המחלקה הראשונה היו "שמיים כחולים". הציטוט מדוח ה־NTSB הגיע דרך [ASN](https://aviation-safety.net/wikibase/326559) ו־[Wikipedia](https://en.wikipedia.org/wiki/Aloha_Airlines_Flight_243). הדוח המקורי לא נפתח.
 - התצלומים: NTSB ו־FAA, נחלת הכלל, דרך Wikimedia Commons.
 
 ### 5. יחסי גלישה

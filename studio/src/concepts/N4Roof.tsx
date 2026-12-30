@@ -16,7 +16,7 @@ const Hand: React.FC<{x: number; y: number; s: number; children: React.ReactNode
 
 export const N4Roof: React.FC = () => {
   const {f: real, B} = useBeats(ID), f = Math.floor(real / 2) * 2, wob = (n: number, a = 0.5) => (rand(Math.floor(f / 4) + n * 17) - 0.5) * a; // cut-outs move on twos, like stop motion
-  const n = B.reduce((k, b) => (real >= b.from ? b.i : k), 0), two = word(B[0], 'המטוס', -1), rip = word(B[2], 'נתלשים'), door = word(B[3], 'ורואה', -2), clip = word(B[4], 'כמו', -2), sky = p(f, door, door + 9, inOut);
+  const n = B.reduce((k, b) => (real >= b.from ? b.i : k), 0), two = word(B[0], 'המטוס', -1), rip = word(B[2], 'נתלשים'), door = word(B[3], 'ורואה', -2), clip = word(B[4], 'כמו', -2), fly = p(f, door, door + 13, (t) => t ** 1.5); // the report: the door was gone, and behind it open sky
   const slam = (a: number) => mix(1.5, 1, p(f, a, a + 5)), cyc = f - B[4].from, breathe = 0.5 - 0.5 * Math.cos(cyc * 0.42), count = Math.round(89680 * p(f, word(B[4], '90,000') - 8, clip, lin));
   const snap = word(B[4], 'ושוב', 4), bend = f >= snap ? 34 : 26 * Math.sin((f - clip) * 0.75);
   const bg = [0, 0, 1, 1, 0, 1, 0][n];
@@ -28,7 +28,7 @@ export const N4Roof: React.FC = () => {
         <Cut s="aloha-side" x={mix(mix(168, 60, p(f, 0, two, lin)), 560, p(f, two, two + 7, inOut))} y={mix(790, 520, p(f, two, two + 7, inOut))} w={mix(mix(2950, 2640, p(f, 0, 5)), 1300, p(f, two, two + 7, inOut))} r={mix(-1.5, -3, p(f, two, two + 7)) + wob(1, 0.3)} style={{marginLeft: f < two ? 380 : 0}} />
         <svg width={1080} height={1920} style={{position: 'absolute'}}>{f < two ? <Pen d="M150,760 C120,430 520,300 800,420 C1040,520 1010,900 720,960 C420,1010 150,960 170,700" t={p(f, 6, 19, inOut)} w={20} /> : <Pen d="M360,520 C340,380 540,330 700,390 C800,440 760,600 600,610 C450,620 350,580 370,500" t={p(f, two + 8, two + 16)} w={13} />}</svg>
         {f >= two + 8 && <Cut s="aloha-front" x={540} y={985} w={900 * slam(two + 8)} r={3.5 + wob(2, 0.3)} />}
-        {f >= two + 20 && <Hand x={300} y={196} s={46} r={-3} font={F.frank}>תצלומים: NTSB ו־FAA</Hand>}
+        {f >= two + 10 && <Hand x={300} y={196} s={46} r={-3} font={F.frank}>תצלומים: NTSB ו־FAA</Hand>}
       </>}
       {n === 1 && <>
         <Cut s="hawaii" x={540 + mix(45, 0, p(f, B[1].from, B[2].from, lin))} y={770} w={mix(1900, 1689, p(f, B[1].from, B[2].from, lin))} r={wob(3, 0.25)} style={{marginLeft: 70, marginTop: -36}} />
@@ -47,7 +47,7 @@ export const N4Roof: React.FC = () => {
         <div style={{position: 'absolute', left: 190, top: 270, width: 700, height: 960, overflow: 'hidden', background: '#000'}}><Img src={staticFile('img/cloud1.jpg')} style={{position: 'absolute', height: 1060, left: mix(-300, -240, p(f, B[3].from, B[4].from, lin)), top: -40, filter: 'saturate(1.25) contrast(1.05)'}} />
           <svg width={700} height={960} style={{position: 'absolute'}}>{[0, 1, 2].map((r) => [-1, 1].map((s) => <g key={`${r}${s}`} transform={`translate(${350 + s * (205 - r * 48)},${900 - r * 84}) scale(${1 - r * 0.24})`}><path d="M-84,120 V-90 Q-84,-124 -50,-124 H50 Q84,-124 84,-90 V120 Z" fill={INK} stroke="#F4EEDD" strokeWidth={9} /><rect x={-52} y={-108} width={104} height={48} rx={8} fill="#F4EEDD" /></g>))}
             <path d={`M0,960 V640 l40,-46 l24,58 l36,-20 l18,70 l30,20 V960 Z M700,960 V600 l-34,-30 l-26,72 l-30,-22 l-22,84 l-34,30 V960 Z`} fill="#CFC6B2" stroke="#F4EEDD" strokeWidth={8} /></svg></div>
-        <div style={{position: 'absolute', left: 190, top: 270, width: 700, height: 960, background: '#48505E', border: '12px solid #F4EEDD', boxSizing: 'border-box', transformOrigin: '0% 50%', transform: `perspective(1600px) rotateY(${-108 * sky}deg)`, boxShadow: '20px 20px 40px rgba(0,0,0,.5)'}}><div style={{position: 'absolute', right: 46, top: 480, width: 46, height: 46, borderRadius: 40, background: '#F4EEDD'}} /><div dir="rtl" style={{position: 'absolute', top: 150, width: '100%', textAlign: 'center', fontFamily: F.poster, fontWeight: 700, fontSize: 120, color: '#F4EEDD', lineHeight: 0.9}}>דלת<br />הקוקפיט</div></div>
+        <div style={{position: 'absolute', left: 190, top: 270, width: 700, height: 960, background: '#48505E', border: '12px solid #F4EEDD', boxSizing: 'border-box', transform: `translate(${-520 * fly}px,${-1500 * fly + 260 * fly * fly}px) rotate(${-95 * fly}deg) scale(${1 + 0.25 * fly})`, boxShadow: '20px 20px 40px rgba(0,0,0,.5)'}}><div style={{position: 'absolute', right: 46, top: 480, width: 46, height: 46, borderRadius: 40, background: '#F4EEDD'}} /><div dir="rtl" style={{position: 'absolute', top: 150, width: '100%', textAlign: 'center', fontFamily: F.poster, fontWeight: 700, fontSize: 120, color: '#F4EEDD', lineHeight: 0.9}}>דלת<br />הקוקפיט</div></div>
         <svg width={1080} height={1920} style={{position: 'absolute'}}><path d="M178,1236 V258 H902 V1236" fill="none" stroke="#F4EEDD" strokeWidth={26} /></svg>
       </>}
       {n === 4 && f < clip && <>
@@ -71,9 +71,9 @@ export const N4Roof: React.FC = () => {
       <Music s="mx_lofi" id={ID} v={0.95} duck={0.62} mute={[[rip - 5, rip + 12], [B[5].from - 2, B[6].from]]} />
       <Sfx at={0} s="shutter" v={0.9} /><Sfx at={6} s="pencil" v={0.5} /><Sfx at={two} s="whoosh" v={0.4} /><Sfx at={two + 8} s="shutter" v={0.9} /><Sfx at={two + 9} s="stamp" v={0.6} />
       <Sfx at={B[1].from} s="paper" v={0.7} /><Sfx at={word(B[1], '1988')} s="stamp" v={0.55} /><Sfx at={word(B[1], '24,000')} s="stamp" v={0.55} /><Sfx at={word(B[1], 'טיסת')} s="bed_jet" v={0.18} len={50} />
-      <Sfx at={B[2].from} s="paper" v={0.6} /><Sfx at={rip} s="rip" v={0.95} /><Sfx at={rip} s="explode" v={0.6} rate={1.2} /><Sfx at={rip + 4} s="gust" v={0.7} />
-      <Sfx at={B[3].from} s="paper" v={0.6} /><Sfx at={door} s="clank" v={0.35} rate={0.7} /><Sfx at={door} s="gust" v={0.75} /><Sfx at={B[4].from} s="paper" v={0.6} />{[0, 1, 2, 3, 4, 5].map((i) => { const a = B[4].from + 7 + i * 15; return a < clip ? <Sfx key={i} at={a} s="hiss" v={0.16} len={8} /> : null; })}
-      {[0, 1, 2, 3, 4].map((i) => clip + 2 + i * 8 < snap ? <Sfx key={i} at={clip + 2 + i * 8} s="click" v={0.5} rate={0.7} /> : null)}<Sfx at={snap} s="clank" v={0.6} rate={1.5} /><Sfx at={B[5].from} s="drop" v={0.35} /><Sfx at={B[6].from} s="stamp" v={0.6} /><Sfx at={word(B[6], 'בשעות')} s="pencil" v={0.6} /><Sfx at={word(B[6], 'מחזורים') - 6} s="pencil" v={0.7} />
+      <Sfx at={B[2].from} s="paper" v={0.6} /><Sfx at={rip} s="rip" v={0.85} /><Sfx at={rip} s="explode" v={0.5} rate={1.2} /><Sfx at={rip + 4} s="gust" v={0.45} />
+      <Sfx at={B[3].from} s="paper" v={0.6} /><Sfx at={door} s="clank" v={0.5} rate={0.7} /><Sfx at={door} s="rip" v={0.45} rate={1.2} /><Sfx at={door} s="gust" v={0.5} /><Sfx at={B[4].from} s="paper" v={0.6} />{[0, 1, 2, 3, 4, 5].map((i) => { const a = B[4].from + 7 + i * 15; return a < clip ? <Sfx key={i} at={a} s="hiss" v={0.16} len={8} /> : null; })}
+      {[0, 1, 2, 3, 4].map((i) => clip + 2 + i * 8 < snap ? <Sfx key={i} at={clip + 2 + i * 8} s="click" v={0.5} rate={0.7} /> : null)}<Sfx at={snap} s="clank" v={0.6} rate={1.5} /><Sfx at={B[5].from - 3} s="drop" v={0.2} /><Sfx at={B[6].from} s="stamp" v={0.6} /><Sfx at={word(B[6], 'בשעות')} s="pencil" v={0.6} /><Sfx at={word(B[6], 'מחזורים') - 6} s="pencil" v={0.7} />
     </AbsoluteFill>
   );
 };

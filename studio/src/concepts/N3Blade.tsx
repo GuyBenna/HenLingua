@@ -18,7 +18,7 @@ export const N3Blade: React.FC = () => {
       <Shot src="n3-crack" from={B[5].from} to={B[6].from} filter={G} />
       <Shot src="n3-walk" from={B[6].from} to={end} filter={`${G} brightness(1.25)`} />
       <Vignette a={0.5} bottom={0.55} />
-      <Callout at={word(B[1], 'מטען') + 26} out={B[2].from - 2} from={[500, 1010]} to={[300, 820]} side="l" text="מטען נפץ" c={ORG} size={56} />
+      <Callout at={word(B[1], 'מטען') + 26} out={B[2].from - 2} from={[508, 1165]} to={[392, 940]} side="l" text="מטען נפץ" c={ORG} size={56} />
       <Label at={word(B[2], 'מהירות')} out={B[3].from} y={230} size={60} bg="rgba(8,12,20,.78)" border={`3px solid ${ORG}`} font={F.plex}>קצה הלהב: מעל מאך 1</Label>
       <Callout at={word(B[3], 'חייבת') - 3} out={B[4].from - 2} from={[600, 1050]} to={[720, 1160]} text="טבעת בלימה" c={ORG} size={52} />
       <Label at={word(B[5], '2018')} out={B[6].from} y={230} size={56} bg="rgba(8,12,20,.78)" font={F.plex}>סאות׳ווסט 1380</Label>
