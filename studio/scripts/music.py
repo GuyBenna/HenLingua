@@ -1,6 +1,6 @@
 """Music beds and hit sounds for the second round of concepts, synthesised from scratch (no licences).
 Run: python3 scripts/music.py   (needs numpy)   -> public/sfx/*.wav"""
-import numpy as np, sys, os
+import numpy as np, sys, os, math
 sys.path.insert(0, os.path.dirname(__file__))
 from sfx import SR, T, lp, hp, bp, noise, env, save, sweep, whoosh, rng
 def verb(x, d=1.8, wet=.3, bright=3500):
@@ -66,8 +66,44 @@ def quiz():      # 120 bpm: tick, tock and a nervous bass
     for i in range(16): add(x, pluck(96 if i % 2 == 0 else 91, .08, 60), i * b, .55); add(x, saw(38 if i % 8 < 6 else 37, .35, 500, 5), i * b, .8); add(x, kick(44, .3), i * b, .7 if i % 2 == 0 else 0); add(x, hat(.03), (i + .5) * b, .22)
     for i, m in enumerate((74, 75, 74, 73)): add(y, pluck(m, 1.2, 3), i * 4 * b + b * 3, .22)
     return x + verb(y, 2, .7)
+def pad(m, d, fc=1400, w=.006):   # three detuned saws, slow attack
+    t = T(d); x = sum(sum(np.sin(2 * np.pi * hz(m) * (1 + q * w) * k * t + q * k) / k for k in range(1, 9)) for q in (-1, 0, 1)); return lp(x, fc) * env(len(t), .35, .6)
+def pump(x, b, depth=.6):   # everything ducks under the kick
+    t = np.arange(len(x)) / SR % b / b; return x * (1 - depth * np.exp(-t * 5.5))
+def tom(f=70, d=.9): t = T(d); return (np.sin(2 * np.pi * (f * t + 1.6 * (1 - np.exp(-t * 18)))) * np.exp(-t * 5) + bp(noise(d), 150, 900) * np.exp(-t * 26) * .7)
+def soar():      # 122 bpm: wide chords over a running pulse, for the race and the climb
+    x, b = bars(122, 8); y = np.zeros(len(x)); z = np.zeros(len(x)); ch = [(45, 57, 60, 64, 67), (41, 53, 57, 60, 64), (48, 55, 60, 64, 71), (43, 55, 59, 62, 69)]
+    for i in range(4):
+        c = ch[i]
+        for m in c[1:]: add(z, pad(m, b * 8.4, 1500 + 250 * i), i * 8 * b, .10)
+        for k in range(32): add(y, pluck(c[1 + (k * 3) % 4] + 12 * (1 + (k // 8) % 2), .32, 9, (1, .55, .3, .15)), (i * 8 + k / 4) * b, (.24 if k % 4 else .36) * (.7 + .3 * math.sin(k / 5)))
+        for k in range(16): add(x, saw(c[0] - 12 * (c[0] > 44), .24, 420, 5), (i * 8 + k / 2) * b, .55 if k % 2 else .35)
+        for q in range(8): add(x, kick(47, .34, 170), (i * 8 + q) * b, 1.0); add(x, hat(.05), (i * 8 + q + .5) * b, .30); add(x, hat(.03), (i * 8 + q + .25) * b, .10); add(x, snap(), (i * 8 + q) * b, .55 if q % 2 else 0)
+    return np.tanh(.95 * (x + pump(z + verb(z, 2.4, .4), b, .65) + pump(y, b, .3) + verb(y, 1.8, .45)))
+def storm():     # 96 bpm: a drone that breathes, drums far away, a clock on top
+    x, b = bars(96, 8); y = np.zeros(len(x)); z = np.zeros(len(x))
+    for i, (r, m3) in enumerate(((38, 53), (38, 53), (34, 53), (36, 52))):
+        for m in (r, r + 12, r + 19, m3, m3 + 7): add(z, pad(m, b * 8.6, 520 if m < 50 else 900, .009), i * 8 * b, .15 if m < 50 else .07)
+        for k, g in ((0, 1), (1.5, .55), (2, .7), (4, .9), (5.5, .5), (6.5, .45), (7, .6), (7.5, .5)): add(y, tom(62 if g > .6 else 84), (i * 8 + k) * b, g * .8)
+        for k in range(32): add(x, hat(.02), (i * 8 + k / 4) * b, .16 if k % 4 == 0 else .07)
+        for k in range(16): add(x, saw(r, .22, 260, 6), (i * 8 + k / 2) * b, .55)
+        add(y, pluck(m3 + 24, 1.8, 2.4), (i * 8 + 3) * b, .13); add(y, pluck(m3 + 23, 1.8, 2.4), (i * 8 + 7) * b, .10)
+    return np.tanh(1.05 * (x + z + verb(z, 3, .3) + y * .9 + verb(y, 2.6, .55, 1800)))
+def chase():     # 112 bpm: plucked strings, dry drums and a bass that keeps walking
+    x, b = bars(112, 8); y = np.zeros(len(x)); z = np.zeros(len(x)); ch = [(38, 62, 65, 69), (36, 60, 64, 67), (34, 58, 62, 65), (33, 57, 61, 64)]
+    for i in range(4):
+        c = ch[i]
+        for m in c[1:]: add(z, pad(m, b * 8.3, 800), i * 8 * b, .07)
+        for k in range(32):
+            if k % 8 in (0, 3, 4, 6, 7): add(y, pluck(c[1 + k % 3] + 12 * (k % 8 == 6), .20, 15, (1, .7, .5, .35)), (i * 8 + k / 4) * b, .34)
+        for k, o in ((0, 0), (1.5, 0), (2, 12), (3, 7), (4, 0), (5.5, 0), (6, 12), (7, 10)): add(x, saw(c[0] + o, .28, 520, 5), (i * 8 + k) * b, .75)
+        for q in range(8): add(x, kick(50, .28), (i * 8 + q) * b, .95 if q % 2 == 0 else 0); add(x, kick(50, .24), (i * 8 + q + .5) * b, .6 if q % 4 == 2 else 0); add(x, snare(), (i * 8 + q) * b, .34 if q % 2 else 0); add(x, hat(.035), (i * 8 + q + .5) * b, .22); add(x, hat(.02), (i * 8 + q + .25) * b, .08); add(x, hat(.02), (i * 8 + q + .75) * b, .10)
+    return np.tanh(1.05 * (x + pump(z, b * 2, .4) + y + verb(y, 1.1, .3)))
 if __name__ == '__main__':
-    for n, fn in dict(mx_dark=dark, mx_play=play, mx_drive=drive, mx_lofi=lofi, mx_race=race, mx_quiz=quiz).items(): save(n, fn(), .7)
+    if sys.argv[1:]:   # only the named beds
+        for n in sys.argv[1:]: save(n, globals()[n[3:]](), .7)
+        sys.exit()
+    for n, fn in dict(mx_dark=dark, mx_play=play, mx_drive=drive, mx_lofi=lofi, mx_race=race, mx_quiz=quiz, mx_soar=soar, mx_storm=storm, mx_chase=chase).items(): save(n, fn(), .7)
     t = T(.62); g = (np.sin(2 * np.pi * 1.0 * t * 4) > -.2).astype(float); one = bp(sum(np.sin(2 * np.pi * 395 * k * T(.34)) / k for k in range(1, 18)), 300, 4200) * env(len(T(.34)), .01, .03); save('horn', np.tile(np.concatenate([one, np.zeros(int(SR * .26))]), 4), .55)
     d = 2.4; t = T(d); c = 1.0; dop = 1 + .22 * np.tanh((c - t) * 4); a = 1 / (.12 + np.abs(t - c)) ** 1.1; n = noise(d); lo, hi = lp(n, 420), lp(n, 2600); w = 1 / (1 + np.exp((t - c) * 6)); save('flyby', (lo * 3.4 * (1 - w * .5) + hi * w + .12 * np.sin(2 * np.pi * np.cumsum(1350 * dop) / SR)) * a * env(len(t), .3, .8), .9)
     t = T(.7); save('thud', (np.sin(2 * np.pi * (55 * t + 3 * (1 - np.exp(-t * 30)))) * np.exp(-t * 9) + bp(noise(.7), 200, 1600) * np.exp(-t * 22) * 1.6 + sum(np.sin(2 * np.pi * f * t) * np.exp(-t * 16) * .10 for f in (311, 547, 893))), .9)

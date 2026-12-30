@@ -3,10 +3,11 @@ python3 scripts/shape_voice.py <raw folder> <asr json> <out folder>   (needs num
 raw: <id>/<line>.wav   asr json: {"n1.0": {"f0": 110, "words": [[start, end, "word"], ...]}}"""
 import sys, json, re, os, subprocess, difflib
 import soundfile as sf
-RAW, ASR, OUT = sys.argv[1:4]; HERE = os.path.dirname(os.path.abspath(__file__)); TEMPO, PITCH = 1.13, 106.0
-E = json.load(open(f'{HERE}/../src/data/episodes.json')); A = json.load(open(ASR)); T = {}
+RAW, ASR, OUT = sys.argv[1:4]; HERE = os.path.dirname(os.path.abspath(__file__)); TEMPO, PITCH = float(os.environ.get('TEMPO', 1.13)), float(os.environ.get('PITCH', 106))
+E = json.load(open(f'{HERE}/../src/data/episodes.json')); A = json.load(open(ASR)); WJ = f'{HERE}/../src/data/words.json'; T = json.load(open(WJ)) if os.path.exists(WJ) else {}   # episodes without new recordings keep their timing
 clean = lambda s: re.sub(r'[^א-תA-Za-z0-9]', '', s).replace('וו', 'ו').replace('יי', 'י')
 for e in E:
+    if not os.path.exists(f"{RAW}/{e['id']}/0.wav"): continue
     os.makedirs(f"{OUT}/{e['id']}", exist_ok=True); T[e['id']] = []
     for i, l in enumerate(e['lines']):
         r = A.get(f"{e['id'][:2]}.{i}"); src = f"{RAW}/{e['id']}/{i}.wav"

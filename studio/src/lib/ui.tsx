@@ -22,13 +22,14 @@ export const Music: React.FC<{s: string; id: string; v?: number; duck?: number; 
   return <Sequence from={from} durationInFrames={d} name={s}><Audio loop src={staticFile(`sfx/${s}.wav`)} volume={vol} /></Sequence>;
 };
 /** A rendered 3D shot, cut in at `from`. `zoom` adds a slow push, `kick` a hit of camera shake at given frames. */
-export const Shot: React.FC<{src: string; from: number; to: number; start?: number; rate?: number; zoom?: [number, number]; origin?: string; kick?: number[]; filter?: string; children?: React.ReactNode}> = ({src, from, to, start = 0, rate = 1, zoom = [1, 1], origin = '50% 50%', kick = [], filter, children}) => (
-  <Sequence from={Math.round(from)} durationInFrames={Math.max(1, Math.round(to) - Math.round(from))} name={src}><ShotInner {...{src, from, to, start, rate, zoom, origin, kick, filter}}>{children}</ShotInner></Sequence>
+export const Shot: React.FC<{src: string; from: number; to: number; start?: number; rate?: number; zoom?: [number, number]; origin?: string; kick?: number[]; filter?: string; whip?: 'up' | 'down' | 'left' | 'right'; children?: React.ReactNode}> = ({src, from, to, start = 0, rate = 1, zoom = [1, 1], origin = '50% 50%', kick = [], filter, whip, children}) => (
+  <Sequence from={Math.round(from)} durationInFrames={Math.max(1, Math.round(to) - Math.round(from))} name={src}><ShotInner {...{src, from, to, start, rate, zoom, origin, kick, filter, whip}}>{children}</ShotInner></Sequence>
 );
-const ShotInner: React.FC<{src: string; from: number; to: number; start: number; rate: number; zoom: [number, number]; origin: string; kick: number[]; filter?: string; children?: React.ReactNode}> = ({src, from, to, start, rate, zoom, origin, kick, filter, children}) => {
+const ShotInner: React.FC<{src: string; from: number; to: number; start: number; rate: number; zoom: [number, number]; origin: string; kick: number[]; filter?: string; whip?: string; children?: React.ReactNode}> = ({src, from, to, start, rate, zoom, origin, kick, filter, whip, children}) => {
   const f = useCurrentFrame(), g = f + from; let k = 0; for (const a of kick) if (g >= a) k = Math.max(k, Math.exp(-(g - a) / 3.2));
-  const z = mix(zoom[0], zoom[1], f / Math.max(1, to - from)) + k * 0.05, punch = 1 + 0.045 * Math.exp(-f / 2.2);
-  return <AbsoluteFill style={{overflow: 'hidden', background: '#000'}}>
+  const z = mix(zoom[0], zoom[1], f / Math.max(1, to - from)) + k * 0.05, punch = whip ? 1.02 : 1 + 0.045 * Math.exp(-f / 2.2);
+  const w = whip ? 1 - p(f, -1, 7) : 0, V = whip === 'up' || whip === 'down', sg = whip === 'up' || whip === 'left' ? -1 : 1, bl = w * 90;
+  return <AbsoluteFill style={{overflow: 'hidden', background: '#000', ...(w > 0.01 ? {transform: V ? `translateY(${sg * w * 520}px) scale(1,${1 + w * 0.6})` : `translateX(${sg * w * 420}px) scale(${1 + w * 0.9},1)`, filter: 'url(#whip)'} : {})}}>{w > 0.01 && <svg width={0} height={0} style={{position: 'absolute'}}><filter id="whip" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={V ? `0 ${bl}` : `${bl} 0`} edgeMode="duplicate" /></filter></svg>}
     <AbsoluteFill style={{transform: `translate(${(rand(g) - 0.5) * 46 * k}px,${(rand(g + 9) - 0.5) * 46 * k}px) scale(${z * punch})`, transformOrigin: origin, filter}}>
       <OffthreadVideo muted src={staticFile(`3d/${src}.mp4`)} trimBefore={Math.round(start * 24)} playbackRate={rate} style={{width: 1080, height: 1920, objectFit: 'cover'}} />{children}
     </AbsoluteFill></AbsoluteFill>;
