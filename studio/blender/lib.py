@@ -6,7 +6,7 @@ FPS = 24
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # ---------- scene ----------
-def reset(samples=7, bounces=3, exposure=0.0, look='AgX - Medium High Contrast', motion_blur=False):
+def reset(samples=7, bounces=3, exposure=0.0, look=os.environ.get('LOOK','AgX - Medium High Contrast'), motion_blur=False):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     s = bpy.context.scene; s.render.engine = 'CYCLES'; c = s.cycles
     c.device = 'CPU'; c.samples = samples; c.use_adaptive_sampling = False; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_quality = os.environ.get('DQ', 'BALANCED'); c.denoising_prefilter = os.environ.get('DP', 'FAST'); c.samples = int(os.environ.get('SPP', samples))
