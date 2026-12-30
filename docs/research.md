@@ -20,6 +20,19 @@
 | [הטייסת](https://podcastim.org.il/%D7%94%D7%98%D7%99%D7%99%D7%A1%D7%AA/), פודקאסט של אדוה עמיר | יש קהל ישראלי לסיפורי תעופה, כולל פרק על טיסה 143 |
 | [הטייס האוטומטי](https://www.maariv.co.il/economy/israel/article-952876), מעריב | מדור תעופה קבוע בעיתונות הישראלית |
 
+### הפורמטים שששת הקונספטים בנויים לפיהם
+
+| קונספט | לפי מי | מה מצליח שם | גודל |
+|---|---|---|---|
+| 1. טיסת הרפאים | <bdi dir="ltr">fern</bdi> | תיעוד קולנועי בתלת־ממד, דמויות בלי פנים, מתח שקט | [יותר מ־5 מיליון מנויים](https://vidiq.com/youtube-stats/channel/UCODHrzPMGbNv67e84WDZhQQ) |
+| 2. לפתוח דלת בטיסה | <bdi dir="ltr">Zack D. Films</bdi> | שאלה שכולם שאלו, תשובה מוחשית בחצי דקה | [בראש רשימת ערוצי ההנפשה](https://air.io/en/trending/10-most-popular-animation-channels-on-youtube-in-2026) |
+| 3. לפוצץ מנוע בכוונה | <bdi dir="ltr">Jared Owen</bdi> | חותכים מכונה לשניים ורואים איך היא עובדת | [כ־4.45 מיליון מנויים](https://socialblade.com/youtube/c/jaredowen) |
+| 4. המטוס בלי הגג | <bdi dir="ltr">Vox, Johnny Harris</bdi> | תצלום אמיתי, נייר, מפות וטוש אדום | [כ־8 מיליון מנויים](https://vidiq.com/youtube-stats/channel/UCmGSJVG3mCRXVOP4yZrU1Dw) |
+| 5. מי מגיע הכי רחוק | <bdi dir="ltr">MetaBallStudios, RED SIDE</bdi> | השוואה שמחכים לראות מי מנצח בה | [סטטיסטיקה 1](https://us.youtubers.me/metaballstudios/youtuber-stats), [סטטיסטיקה 2](https://vidiq.com/youtube-stats/channel/UCrYB2eCu6M_aKVLYcTb6JUg) |
+| 6. איזה ענן מסוכן | סרטוני חידון עם ספירה לאחור | הצופה מתחייב לתשובה ונשאר לבדוק | לא נמצא נתון אמין. [מדריך לפורמט](https://typito.com/blog/why-timers-in-trivia-videos-work-and-how-to-use-them-well/) |
+
+מספרי המנויים באים מאתרי מעקב ולא מיוטיוב עצמה. הקונספטים לוקחים את המבנה והקצב. הם לא מעתיקים סרטון, דמות או שם.
+
 **הפער:** בחיפוש לא נמצא ערוץ עברי שעושה הסברי תעופה קצרים ומונפשים ברמה של קורס טיס. זה לא מוכיח שאין כזה, אבל אם יש, הוא לא בולט.
 
 בקטגוריית התעופה ביוטיוב, 81.1% מהפוסטים הם Shorts ([influencers.club](https://influencers.club/index/category/automotive-and-transportation/aviation/)).
@@ -39,17 +52,23 @@
 3. **הסבר:** מנגנון אחד, מצויר בזמן שמדברים עליו.
 4. **סיום:** מה עושים עם זה בטיסה.
 
-- אורך: 20–35 שניות.
-- כתוביות תמיד, כי הרבה אנשים צופים בלי קול. המילה החשובה מודגשת.
+- אורך: 20–30 שניות. פריים ראשון חזק, בלי כניסה הדרגתית.
+- תמונה חדשה כל 1.5–4 שניות, וצליל לכל חיתוך.
+- קריינות גברית, נמוכה ומהירה מעט: כ־2.5–3.5 מילים בשנייה.
+- כתוביות גדולות תמיד, אחת עד שלוש מילים בכל פעם, מסונכרנות לקול. המילה החשובה בצבע.
 - התוכן החשוב נמצא בחלק העליון והמרכזי, כי הכפתורים של האפליקציות מכסים את התחתית.
 - מדד לבדיקה: פחות מ־30% שמחליקים הלאה בשלוש השניות הראשונות. זה כלל אצבע של יוצרים ([1of10](https://1of10.com/blog/youtube-shorts-analytics/)), לא נתון רשמי של הפלטפורמות.
 
 ### נוסחאות לפתיחה
 
-- מספר שמשתנה: "המטוס הזה מזדקר ב־50 קשר. ועכשיו? ב־71."
-- מצב חירום: "41,000 רגל. שני המנועים דוממים."
-- מתנה חשודה: "המהירות קפצה ב־20 קשר. זו לא מתנה."
-- טעות קטנה: "מספר אחד שגוי כיבה שני מנועים."
+- תעלומה: "שני F-16 מיירטים מטוס נוסעים. בתא הטייס, אף אחד לא זז."
+- שאלה שכולם שאלו: "מה יקרה אם תמשכו בידית של דלת המטוס בגובה 35,000 רגל?"
+- מעשה מוזר: "הם עומדים לפוצץ את המנוע הזה. בכוונה."
+- הוכחה מצולמת: "התמונה הזאת אמיתית. המטוס הזה נחת ככה."
+- תחרות: "כל המנועים כבו מעל תל אביב. מי מגיע הכי רחוק?"
+- אתגר: "אחד מהעננים האלה יכול לפרק מטוס. יש לכם שלוש שניות."
+
+עוד נוסחאות: [OpusClip](https://www.opus.pro/blog/youtube-shorts-hook-formulas).
 
 ### מילות מפתח
 
@@ -62,24 +81,46 @@
 
 בכל תיאור כדאי לכתוב את המונח בעברית ובאנגלית, לצרף את המקור, ולהוסיף: "לא מחליף מדריך טיסה או את ספר המטוס".
 
-## שלושת הנושאים שנבחרו לקונספטים
+## העובדות שמאחורי ששת הקונספטים
 
-### הזדקרות בפנייה
+### 1. הליוס 522
 
-- מהירות ההזדקרות גדלה לפי השורש של מקדם העומס. ב־60° הטיה המקדם הוא 2G, והעלייה היא כ־41%: מ־50 קשר לכ־71 ([AOPA](https://aopa.org/news-and-media/all-news/2019/march/flight-training-magazine/technique-steep-turns), [PHAK פרק 5](https://www.faa.gov/sites/faa.gov/files/07_phak_ch5_0.pdf)).
-- הערכים 54, 59 ו־71 חושבו כאן לפי 50 חלקי שורש הקוסינוס של ההטיה.
-- [מאמר ב־AVweb](https://avweb.com/flight-safety/technique/steep-turns/) כותב 30%. זה סותר את הנוסחה, ולכן לא נעשה בו שימוש.
-- סחרור בגובה נמוך בפנייה לפיינל הוא תרחיש מוכר, ולעיתים קרובות קטלני ([FAA](https://www.faa.gov/sites/faa.gov/files/2022-02/SE_Topic_22-02_Stall_Spin_Training.pdf)).
+- 14 באוגוסט 2005, בואינג 737-300 מלרנקה לאתונה, 121 הרוגים. בורר הדיחוס נשאר במצב ידני ([FAA](https://www.faa.gov/lessons_learned/transport_airplane/accidents/HCY522), [Wikipedia](https://en.wikipedia.org/wiki/Helios_Airways_Flight_522)).
+- אותו צופר משמש לגובה תא ולתצורת המראה, והצוות פירש אותו לא נכון ([FAA](https://www.faa.gov/lessons_learned/transport_airplane/accidents/HCY522), [Flight Global](https://www.flightglobal.com/failure-to-recognise-non-pressurisation-led-to-august-2005-helios-737-crash/70023.article)).
+- טייסי ה־F-16 ראו את מושב הקברניט ריק ואת הקצין הראשון שמוט. המטוס התרסק אחרי שהדלק אזל ([Wikipedia](https://en.wikipedia.org/wiki/Helios_Airways_Flight_522), [Code 7700](https://code7700.com/case_study_helios_522.htm)).
+- מסכת חמצן קודם: זמן ההכרה השימושית מתקצר מהר עם הגובה ([Wikipedia](https://en.wikipedia.org/wiki/Time_of_useful_consciousness), [FAA](https://www.faa.gov/pilots/training/airman_education/topics_of_interest/hypoxia)).
 
-### הדאון מגימלי
+### 2. דלת בטיסה
 
-- אייר קנדה 143, 23 ביולי 1983, בואינג 767. הדלק נגמר ב־41,000 רגל, 69 אנשים היו במטוס, וכולם ניצלו ([Wikipedia](https://en.wikipedia.org/wiki/Gimli_Glider), [FAA](https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf), [AOPA](https://www.aopa.org/news-and-media/all-news/2000/july/pilot/the-gimli-glider)).
-- השתמשו במקדם 1.77 (ליברות לליטר) במקום 0.8 (קילוגרם לליטר). נדרשו 22,300 ק״ג.
-- **לאמת לפני פרסום:** ההצגה "תודלק 22,300 LB" בלוח המחוונים היא המחשה של הבלבול. המקורות מאשרים את הבלבול ואת "בערך חצי", לא את המספר המדויק הזה.
+- דלת פקק נלחצת אל המסגרת מבפנים, ולכן הפרש הלחצים נועל אותה ([Wikipedia](https://en.wikipedia.org/wiki/Plug_door), [Fortune](https://fortune.com/2017/07/25/can-airplane-doors-open-mid-flight/)).
+- **חישוב שלנו:** דלת של כ־72 על 34 אינץ' בהפרש של כ־8 PSI נותנת כמעט 9 טון. זה סדר גודל, לא נתון יצרן.
+- אסיאנה 8124, 26 במאי 2023: נוסע פתח יציאה ב־A321 בגובה של כ־700 רגל, כשהפרש הלחצים כבר כמעט נעלם ([Flight Global](https://www.flightglobal.com/ops-safety/2023/05/asiana-passenger-reportedly-opens-a321-emergency-exit-during-approach-to-daegu/), [Asia Economy](https://www.asiae.co.kr/en/article/2023052614274567228)).
 
-### מיקרוברסט
+### 3. מבחן שבירת להב
 
-- קוטר עד כ־4 ק״מ, זרם יורד עד 6,000 רגל לדקה, ולרוב לא יותר מ־15 דקות. 45 קשר רוח אף שהופכים לרוח גב הם שינוי של 90 קשר. אם יש אחד, צפויים עוד ([FAA AIM](https://faraim.org/faa/aim/573/aim-573.html), [FAA](https://www.faa.gov/sites/faa.gov/files/2022-11/METR4350-microbursts.pdf)).
+- תקן 14 CFR 33.94 דורש שהמנוע יכיל להב שנשבר. מנתקים אותו במטען נפץ קטן ([Wikipedia](https://en.wikipedia.org/wiki/Blade_off_testing), [NASA](https://ntrs.nasa.gov/citations/20150021507)).
+- סאות'ווסט 1380, 17 באפריל 2018: להב נשבר מעייפות מתכת. חלק מחיפוי המנוע שבר חלון, ונוסעת אחת נהרגה ([NTSB](https://www.ntsb.gov/investigations/pages/DCA18MA142.aspx), [Flight Safety Foundation](https://flightsafety.org/blade-fatigue-crack-cited-in-2018-fatal-depressurization/)).
+- **לאמת לפני פרסום:** "מהר מהקול" נכון לקצה הלהב במניפות מודרניות בהספק מלא ([NASA](https://ntrs.nasa.gov/api/citations/19790023177/downloads/19790023177.pdf)). לא נמצא מקור שקושר מהירות מסוימת למבחן עצמו.
+
+### 4. אלוהה 243
+
+- 28 באפריל 1988, 24,000 רגל. נתלשו כ־5.5 מטרים (18 רגל) מהגג. 95 אנשים במטוס, דיילת אחת נהרגה, 94 ניצלו ([FAA](https://www.faa.gov/lessons_learned/transport_airplane/accidents/N73711), [NTSB](https://www.ntsb.gov/investigations/pages/dca88ma054.aspx)).
+- 89,680 מחזורים ב־35,496 שעות ([FAA](https://www.faa.gov/lessons_learned/transport_airplane/accidents/N73711), [Wikipedia](https://en.wikipedia.org/wiki/Aloha_Airlines_Flight_243)).
+- הקצינה הראשונה ראתה "שמיים כחולים" במקום תקרת המחלקה הראשונה. הציטוט הגיע מ־[ASN](https://aviation-safety.net/wikibase/326559), לא מהדוח המקורי.
+- התצלומים: NTSB ו־FAA, נחלת הכלל, דרך Wikimedia Commons.
+
+### 5. יחסי גלישה
+
+- ססנה 172 בערך 9:1, מעבורת החלל בערך 4.5:1 ([Wikipedia](https://en.wikipedia.org/wiki/Lift-to-drag_ratio), [Embry-Riddle](https://eaglepubs.erau.edu/introductiontoaerospaceflightvehicles/chapter/gliders-sailplanes/)).
+- **הערכים בסרטון:** 4.5, 9, 17 ו־40, כפול 10,000 רגל (3.05 ק״מ), בלי רוח. 17 לבואינג 737 ו־40 לדאון הם ערכים מקובלים שלא אומתו במקור יצרן.
+- 9:1 הם כמעט 1.5 מייל ימי לכל 1,000 רגל. המספר הקובע הוא זה שבספר המטוס.
+- המפה בנויה מנתוני גובה אמיתיים (Terrain Tiles, AWS Open Data).
+
+### 6. ענן עדשתי ורוטור
+
+- הענן עומד במקום בפסגת הגל, והאוויר זורם דרכו. הרוטור מתחתיו עלול להיות בלתי נראה ([FAA AC 00-57](https://www.faa.gov/documentLibrary/media/Advisory_Circular/00-57.pdf)).
+- BOAC 911, 5 במרץ 1966: בואינג 707 התפרק באוויר בגלי הרים ליד פוג'י. 124 הרוגים ([Wikipedia](https://en.wikipedia.org/wiki/BOAC_Flight_911), [ASN](https://aviation-safety.net/wikibase/332421)).
+- **חשוב:** באותו יום השמיים היו בהירים ולא דווח על ענן עדשתי. לכן הסרטון אומר "גלי הרים" ולא "הענן הזה".
 
 ## רעיונות לפרקים הבאים
 
@@ -139,7 +180,7 @@
 
 | כלי | תפקיד | מצב |
 |---|---|---|
-| Claude Code ו־Remotion | כתיבה, הנפשה, סאונד ורינדור, הכול בקוד | עובד. [Remotion](https://www.remotion.dev/license) חינם לאנשים פרטיים ולחברות קטנות |
+| Claude Code, Blender ו־Remotion | כתיבה, תלת־ממד, הנפשה, סאונד ורינדור, הכול בקוד | עובד. Blender חינמי ופתוח. [Remotion](https://www.remotion.dev/license) חינם לאנשים פרטיים ולחברות קטנות |
 | ElevenLabs | קריינות | המודל [eleven_v3](https://elevenlabs.io/docs/overview/models) תומך בעברית. דרוש חשבון ומפתח API |
 | Muse | תזמון פוסטים | כנראה הסוכן של Meta, שמתזמן דרך [שירותי צד שלישי כמו Postiz](https://postiz.com/blog/meta-muse-ai-connectors-schedule-social-media-posts). לאמת עם מי שהמליץ |
 

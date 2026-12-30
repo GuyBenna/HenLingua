@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>שישה קונספטים לסרטוני תעופה</title>
-<meta name="claude:search" content="דף השוואה בעברית של שישה סרטונים אנכיים קצרים על תעופה: הזדקרות בפנייה, הדאון מגימלי ומיקרוברסט, כל נושא בשני סגנונות. צופים בסרטונים זה לצד זה ובוחרים סגנון אחד לסדרה. מתחתיהם מחקר עם קהל, רפרנסים, רעיונות לפרקים ומקורות. Hebrew aviation shorts, reels and TikTok concept comparison.">
+<meta name="claude:search" content="דף בחירה בעברית של שישה סרטונים אנכיים קצרים על תעופה, כל אחד בסגנון של ערוץ מצליח אחר: טיסת הרפאים הליוס 522, פתיחת דלת בטיסה, מבחן שבירת להב, אלוהה 243, מרוץ גלישה מתל אביב וענן עדשתי. צופים, בוחרים סגנון אחד לסדרה, ומתחת יש מחקר, מקורות ורעיונות לפרקים. Hebrew aviation shorts, reels, TikTok concept comparison.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@500;700&display=swap">
 <style>
@@ -25,14 +25,12 @@ header p{margin-top:14px;font-size:19px;color:#e4e8ff}
 header a{color:#fff}
 nav{display:flex;gap:22px;overflow-x:auto;margin-top:20px}
 nav a{flex:none;font-weight:700;padding:10px 0;text-underline-offset:5px}
-.topic{border-top:1px solid var(--line)}
-.topic:first-of-type{border:0}
-.topic>.in>p{color:var(--soft);margin-top:8px}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,40px);margin-top:24px}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,52px) clamp(16px,3vw,36px)}
 video{display:block;width:100%;aspect-ratio:9/16;background:#0c1030;border-radius:10px;object-fit:cover}
 figure{margin:0}
 figcaption{padding-top:12px}
 figcaption p{font-size:16px;line-height:1.5;margin-top:6px}
+figcaption .by{color:var(--mag);font-weight:700}
 figcaption small{display:block;color:var(--soft);font-size:15px;margin-top:6px}
 .pick{background:var(--wash)}
 .pick p{margin-top:12px}
@@ -48,38 +46,31 @@ th{font-weight:700;color:var(--soft)}
 td:first-child{font-weight:600;width:42%}
 td,li,p{overflow-wrap:break-word}
 :focus-visible{outline:3px solid var(--mag);outline-offset:3px}
+@media(max-width:860px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.six{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){body{font-size:16px}nav{gap:12px;font-size:15px}table{font-size:15px}figcaption h3{font-size:18px}.t3 td:first-child{width:27%}}
 </style>
 </head>
 <body>
 <header class="band"><div class="in">
 <h1>איזה סגנון יהפוך לסדרה?</h1>
-<p>שלושה נושאים, שני סגנונות לכל נושא. צפו עם קול ובמסך מלא, ובחרו מספר אחד. אפשר גם לשלב, למשל הסגנון של 4 עם הפתיחה של 5.</p>
-<nav><a href="#stall">הזדקרות</a><a href="#gimli">גימלי</a><a href="#microburst">מיקרוברסט</a><a href="#pick">ההמלצה</a><a href="#research">המחקר</a></nav>
+<p>שישה סרטונים חדשים, כל אחד בנוי לפי פורמט אחר שמצליח בעולם. צפו עם קול ובמסך מלא, ובחרו מספר אחד. אפשר גם לשלב, למשל הסגנון של 1 עם הפתיחה של 6.</p>
+<nav><a href="#videos">הסרטונים</a><a href="#pick">ההמלצה</a><a href="#research">המחקר והמקורות</a></nav>
 </div></header>
-<main id="videos"></main>
-<section class="band pick" id="pick"><div class="in">
-<h2>ההמלצה: 4, פוסטר הרטרו</h2>
-<p>הוא בולט ליד סרטוני תעופה אחרים, שרובם צילום או תלת־ממד. ציור שטוח גם מתאים לכל שלושת הנושאים: מטוס, ענן וגרף נראים בו שייכים לאותו עולם. וזה מה שקוד עושה הכי טוב, בלי פער מול הדמיה מקצועית.</p>
-<p><b>החיסרון:</b> הוא מרגיש פחות טכני. בנושאי תאוריה כדאי להוסיף לו את הגרפים של 2.</p>
-<p><b>אם הטייסים והסטודנטים חשובים מהחובבים:</b> 2, ספר הטיסה. הוא הכי קרוב לחומר הלימוד.</p>
-<p>הקול בסרטונים זמני וסינתטי, ויוחלף בקריינות של ElevenLabs. אל תפסלו סגנון בגללו.</p>
-</div></section>
+<main class="band" id="videos"><div class="in six"></div></main>
+<!--PICK-->
 <section class="band" id="research"><div class="in"><!--RESEARCH--></div></section>
 <script>
 {
-const topics=[
- {id:'stall',t:'הזדקרות בפנייה',d:'תאוריה ומיומנות טיסה. למה מטוס שמזדקר ב־50 קשר מזדקר פתאום ב־71.',v:[
-  ['a1-stall-3d','1. הדמיית תלת־ממד','מטוס אימון מעל שדות, וקטורים שצומחים מהכנף.','חזק: רואים את ההטיה והכוחות. חלש: כל מטוס חדש דורש מודל.'],
-  ['a2-stall-manual','2. ספר הטיסה','עמוד מתוך ספר מטוס שמתעורר לחיים, עם עיפרון אדום.','חזק: מדויק ומוכר לכל מי שלומד. חלש: פתיחה שקטה.']]},
- {id:'gimli',t:'הדאון מגימלי',d:'סיפור תעופה. בואינג 767 בלי דלק, וקברניט שיודע לדאות.',v:[
-  ['b1-gimli-cockpit','3. לוח המחוונים','הסיפור כולו נראה רק דרך המכשירים.','חזק: מתח, וטייסים יקראו כל מחוג. חלש: קשה יותר למי שלא טס.'],
-  ['b2-gimli-poster','4. פוסטר רטרו','כרזת חברת תעופה משנות השבעים בתנועה.','חזק: בולט, ומתאים לכל נושא. חלש: פחות טכני.']]},
- {id:'microburst',t:'מיקרוברסט',d:'מטאורולוגיה. למה מהירות שקופצת בגישה היא סימן רע.',v:[
-  ['c1-microburst-storm','5. סערה קולנועית','גישה לנחיתה מתחת לענן, עם מד מהירות חי.','חזק: דרמה מהשנייה הראשונה. חלש: מתאים בעיקר למזג אוויר.'],
-  ['c2-microburst-chart','6. המפה החיה','מפת טיסה שבה מזג האוויר זז.','חזק: מקורי ומסביר היטב. חלש: צריך לדעת לקרוא מפה.']]}];
+const items=[
+ ['n1-ghost','1. טיסת הרפאים','fern, תיעוד קולנועי','הליוס 522: שני F-16 מגיעים למטוס נוסעים, ובתא הטייס אף אחד לא זז.','חזק: מתח שמחזיק עד הסוף. חלש: סיפור עם הרוגים, ולכן דורש זהירות בכל פרק.'],
+ ['n2-door','2. לפתוח דלת בטיסה','Zack D. Films, שאלה ותשובה','מה באמת קורה כשמושכים בידית ב־35,000 רגל.','חזק: שאלה שכולם שאלו. חלש: צריך למצוא עוד שאלות ברמה הזאת.'],
+ ['n3-blade','3. לפוצץ מנוע בכוונה','Jared Owen, חתך של מכונה','המבחן שכל מנוע סילון חייב לעבור לפני שהוא טס.','חזק: הכי הרבה ידע טכני. חלש: כל פרק דורש מודל חדש ומדויק.'],
+ ['n4-roof','4. המטוס בלי הגג','Vox ו־Johnny Harris, קולאז׳','אלוהה 243, עם תצלומים אמיתיים, מפה ונייר גזור.','חזק: אמינות, והפקה מהירה. חלש: תלוי בתצלומים שמותר להשתמש בהם.'],
+ ['n5-glide','5. מי מגיע הכי רחוק','MetaBallStudios ו־RED SIDE, השוואה','ארבעה כלי טיס בלי מנוע מעל תל אביב, על מפה אמיתית של ישראל.','חזק: מחכים לראות מי מנצח, ומתווכחים בתגובות. חלש: פחות סיפור.'],
+ ['n6-clouds','6. איזה ענן מסוכן','סרטוני חידון עם ספירה לאחור','שלושה עננים, שלוש שניות, ותשובה אחת שיכולה לפרק מטוס.','חזק: הצופה משתתף. חלש: הפתיחה חוזרת על עצמה בסדרה ארוכה.']];
 const len=/*LEN*/{};
-document.getElementById('videos').innerHTML=topics.map(t=>`<section class="band topic" id="${t.id}"><div class="in"><h2>${t.t}</h2><p>${t.d}</p><div class="pair">${t.v.map(([id,n,d,s])=>`<figure><video id="v-${id}" src="${id}.mp4" poster="${id}.jpg" controls playsinline preload="none" aria-label="${n}, ${t.t}"></video><figcaption><h3>${n}</h3><p>${d}</p><small>${s}</small><small>${len[id]||''} שניות</small></figcaption></figure>`).join('')}</div></div></section>`).join('');
+document.querySelector('.six').innerHTML=items.map(([id,n,by,d,s])=>`<figure><video src="${id}.mp4" poster="${id}.jpg" controls playsinline preload="none" aria-label="${n}"></video><figcaption><h3>${n}</h3><p class="by">לפי ${by}</p><p>${d}</p><small>${s}</small><small>${len[id]||''} שניות</small></figcaption></figure>`).join('');
 const vs=[...document.querySelectorAll('video')];
 vs.forEach(v=>v.addEventListener('play',()=>vs.forEach(o=>o!==v&&o.pause())));
 }

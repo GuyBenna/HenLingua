@@ -2,7 +2,7 @@
 // Levels every line to the same loudness, writes public/vo/<id>/<n>.mp3 and re-measures durations.json (which times every scene).
 import {execFileSync, spawnSync} from 'node:child_process';
 import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
-const src = process.argv[2], TARGET = -17;
+const src = process.argv[2], TARGET = -16;
 const eps = JSON.parse(readFileSync('src/data/episodes.json', 'utf8')), out = {};
 for (const {id, lines} of eps) {
   mkdirSync(`public/vo/${id}`, {recursive: true});
