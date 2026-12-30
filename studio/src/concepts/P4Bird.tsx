@@ -5,7 +5,7 @@ import cut from '../data/track/p4-cutaway.json';
 import nyc from '../data/track/p4-hudson.json';
 import {p} from '../lib/anim';
 import {Illustration} from '../lib/callout';
-import {at, C, cap, Chip, F, Figure, life, Num, Pin, Track} from '../lib/hud';
+import {at, C, cap, Chip, F, Figure, life, Num, Pin, Scrim, Track} from '../lib/hud';
 import {word} from '../lib/timeline';
 import {Captions, Music, Sfx, Shot, useBeats, Vignette, Voice} from '../lib/ui';
 /** What a jet engine does with a bird, and what a pilot does about a flock. Facts: docs/research.md, p4. */
@@ -22,14 +22,14 @@ export const P4Bird: React.FC = () => {
       <Shot src="p4-hudson" from={B[4].from} to={B[4].to} whip="down" />
       <Shot src="p4-flock" from={B[5].from} to={B[5].to} whip="up" />
       <Shot src="p4-climb" from={B[6].from} to={end} whip="left" />
-      <Vignette a={0.3} bottom={0.55} />
-      <Pin a={word(B[1], 'המניפה', -4)} z={core} x={at(cut as unknown as Track, 'fan', f - B[1].from).x} y={at(cut as unknown as Track, 'fan', f - B[1].from).y - 130} dx={40} dy={-230} c={C.cyan} size={52} solid>המניפה</Pin>
-      <Pin a={word(B[1], 'החוצה', -4)} z={B[1].to} x={Math.max(150, Y.x)} y={Y.y + 160} dx={60} dy={210} c={C.cyan} size={46}>החוצה, מסביב</Pin>
+      <Vignette a={0.3} bottom={0.55} /><Scrim o={0.4} />
+      <Pin a={word(B[1], 'המניפה', -4)} z={word(B[1], 'החוצה', -4)} x={at(cut as unknown as Track, 'fan', f - B[1].from).x} y={at(cut as unknown as Track, 'fan', f - B[1].from).y - 130} dx={40} dy={-230} c={C.cyan} size={52} solid>המניפה</Pin>
+      <Pin a={word(B[1], 'החוצה', -4)} z={core} x={Math.max(150, Y.x)} y={Y.y - 185} dx={60} dy={-210} c={C.cyan} size={52} solid>החוצה, מסביב</Pin>
       <Pin a={core} z={B[1].to} x={Math.max(150, X.x)} y={X.y} dx={90} dy={-330} c={C.amber} size={52} solid>הליבה</Pin>
       {f >= B[2].from && f < B[2].to && <div style={{position: 'absolute', top: 230, left: 0, right: 0, textAlign: 'center', opacity: life(f, word(B[2], 'המנוע', -4), B[2].to)}}><Chip size={56} c={C.green} solid>ממשיך לעבוד</Chip></div>}
       {f >= B[3].from && f < B[3].to && <div style={{position: 'absolute', top: 230, left: 0, right: 0, textAlign: 'center', opacity: life(f, B[3].from + 4, B[3].to)}}><Chip size={50}>מבחן תקינה · כוח מלא</Chip></div>}
       {f >= B[4].from && f < B[4].to && <div style={{position: 'absolute', top: 205, left: 0, right: 0, textAlign: 'center', opacity: life(f, B[4].from + 3, B[4].to)}}><Num size={150}>15.1.2009</Num><div style={{marginTop: 18}}><Chip size={44}>US Airways 1549 · ניו יורק</Chip></div></div>}
-      {f < river && <Pin a={hitF - 2} z={Math.min(river, B[4].to)} x={H.x} y={H.y} dx={-60} dy={190} c={C.red} size={48} solid>שני המנועים</Pin>}
+      {f < river && <Pin a={hitF - 2} z={Math.min(river, hitF + 44)} x={H.x} y={H.y} dx={-60} dy={190} c={C.red} size={48} solid>שני המנועים</Pin>}
       <Pin a={river} z={B[4].to} x={D.x} y={D.y} dx={70} dy={200} c={C.cyan} size={50} solid>נהר ההדסון</Pin>
       <Figure a={half - 5} z={B[5].to} y={210} to={500} from={120} unit="מיליון ציפורים" c={C.amber} size={210} hit={half + 14} sub={f >= word(B[5], 'פעמיים', -3) ? <Chip size={46}>פעמיים בשנה</Chip> : null} />
       <Pin a={word(B[6], 'מטפסים', -3)} z={end + 9} x={J.x + 130} y={J.y - 40} dx={120} dy={-190} c={C.green} size={56} solid>מטפסים ↑</Pin>

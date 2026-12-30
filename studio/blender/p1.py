@@ -34,8 +34,8 @@ def bird():
         fly(b, (0, 0, H), HD, 2.5, 10 - 14 * ease(u)); slide(st, 9 * t); s_ = ease(u, 0, 1); p = around(b.location, 88 - 30 * s_, 168 - 120 * s_, 12 + 8 * math.sin(3.1 * u)); st.look(p, b.location + Vector((0, .001, -.002)), 34); st.mark('sr71', b.location)
     return st, fr
 def station():
-    st = Stage(29.6, 33.7, None, sun=(38, 215), exag=2, veil=.8, exposure=.35); b = craft('iss'); st.light(b, .6, 0, fill_dir=(-20, 200)); H = 415
-    def fr(t, u): fly(b, (0, 0, H), 50, 0, 0); st.ground.location = (-30 * t, -26 * t, 0); a = math.radians(-14 + 14 * u); d = .150 - .02 * u; p = Vector((math.sin(a) * d * -.8, math.cos(a) * d * -.8, H + d * .42)); st.look(p, b.location + Vector((0, 0, -.014)), 29, roll=-.08); st.mark('iss', b.location)
+    st = Stage(29.6, 33.7, None, sun=(38, 215), exag=2, veil=.8, exposure=.35); K = 25; b = craft('iss', .001 * K); st.light(b, .6, 0, fill_dir=(-20, 200)); H = 415   # built K times too big and seen from K times farther: at this height a metre is too small for the renderer's numbers
+    def fr(t, u): fly(b, (0, 0, H), 50, 0, 0); st.ground.location = (-30 * t, -26 * t, 0); a = math.radians(-14 + 14 * u); d = (.150 - .02 * u) * K; p = Vector((math.sin(a) * d * -.8, math.cos(a) * d * -.8, H + d * .42)); st.look(p, b.location + Vector((0, 0, -.014 * K)), 29, roll=-.08); st.mark('iss', b.location)
     return st, fr
 def board():
     """the whole track from the north: who is where when the Blackbird is done"""

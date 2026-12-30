@@ -36,7 +36,7 @@ def hook():
     def fr(t, u):
         f = round(t * FPS); k = max(strobe(t, .0), .75 * strobe(t, 1.62, decay=.07)); w = 0 if t < 1.5 else 1; on = k > .10
         for i in (0, 1): A[i].grow(1, on and i == w); B[i].grow(1, on and i == w)
-        set_glow(bm, 8 + 75 * k); st.flash(.05 + .95 * k, src=(40, 200, 80), reach=1100); L1.data.energy = 30000 * k; L2.data.energy = 24000 * k; show(1.01, 0, f) if k > .16 else show(0, 0, f); put(-5, 18, .16 * k)
+        set_glow(bm, 8 + 75 * k); st.flash(.13 + .87 * k, src=(40, 200, 80), reach=1100); L1.data.energy = 30000 * k; L2.data.energy = 24000 * k; show(1.01, 0, f) if k > .16 else show(0, 0, f); put(-5, 18, .16 * k)
         a = math.radians(-34 + 13 * u); d = 56 + 12 * out(u); st.look((math.cos(a) * d, math.sin(a) * d, -4 + 7 * u), (1.5, 0, 1.5), 30, roll=.09 - .05 * u, shake=.22 * k, t=t); st.mark('nose', n); st.mark('tail', tl)
     return st, fr
 def path():
@@ -133,11 +133,13 @@ def away():
     st = Stage(32.35, 34.75, 'center', sun=(9, 285), exag=1.2, veil=.95, exposure=.75, sun_col=(1, .66, .38), sun_k=1.9, haze=.8, sky=1.4); b = craft('c172'); st.light(b, .9, 3.2, (12, 300), (20, 200), rim_col=(1, .70, .42)); H = 1.7; r = random.Random(2); C = []; far = 37; az = math.radians(62); cx, cy = far * math.sin(az), far * math.cos(az)
     kw = dict(sun_col=(1, .62, .36), sky_col=(.30, .36, .54), haze_col=(.62, .52, .52))
     for i, (dx, dy, z, w, nm, hz) in enumerate(((0, 0, 7.0, 13, 'tcu1', .16), (-5.5, 2, 5.6, 10, 'tcu2', .2), (5.2, 1, 6.0, 11, 'tcu3', .2), (-1.5, -2, 4.0, 9, 'tcu2', .12), (3.0, -2.5, 3.4, 8, 'cu3', .12), (-4.5, -2.5, 3.0, 8, 'cu1', .12), (0, 1, 12.6, 27, 'wall2', .26), (4, 1.5, 12.9, 22, 'wall3', .3), (0, -3, 1.2, 15, 'wall3', .3), (9, 0, 2.6, 7, 'cu4', .2), (-9.5, 0, 2.6, 7, 'cu5', .2))):
-        px = Vector((cx + dx * math.cos(az) + dy * math.sin(az), cy - dx * math.sin(az) + dy * math.cos(az), z)); q = cloud(nm, px, w, None, flip=i % 2 == 1, haze=hz, k=(.10 + .060 * z, .55, .15), **kw); C.append(q)
+        px = Vector((cx + dx * math.cos(az) + dy * math.sin(az), cy - dx * math.sin(az) + dy * math.cos(az), z)); q = cloud(nm, px, w, None, flip=i % 2 == 1, haze=hz * .8, k=(.012 + .0042 * z * z, .10 + .02 * z, .11), **{**kw, 'haze_col': (.20, .23, .33), 'sky_col': (.26, .33, .52)}); C.append(q)
         if nm.startswith('wall') and z > 10: q[0].scale.y = .32
     for i in range(12): a = az + r.uniform(-.8, .8); d = r.uniform(6, 26); cloud(f'cu{i % 5 + 1}', (d * math.sin(a), d * math.cos(a), 1.1 + r.uniform(-.1, .1)), r.uniform(1.2, 2.6), None, flip=i % 2, haze=min(.6, d * .02), k=(1.4, .8, .45), **kw)
     base = [([list(v.inputs[0].default_value) for v in V]) for o, V, *_ in C]
+    bm = glow('bolt', (.80, .80, 1), 26); at_ = lambda dx, dy, z: Vector((cx + dx * math.cos(az) + dy * math.sin(az), cy - dx * math.sin(az) + dy * math.cos(az), z)); Z = [Bolt(at_(x, -4, 2.6), at_(x + q, -4, -.6), 91 + i, .045, 6, .16, bm) for i, (x, q) in enumerate(((-2.6, .5), (3.4, -.7), (.6, .4)))]
     def fr(t, u):
+        for z_, t0 in zip(Z, (.30, 1.75, 3.1)): z_.grow(1, 0 <= t - t0 < .30 and strobe(t, t0, decay=.07) > .15)
         h = max(strobe(t, .30, decay=.07), strobe(t, 1.75, decay=.07), .8 * strobe(t, 3.1, decay=.07)); 
         for (o, V, *_), v0 in zip(C, base): near = 1 / (1 + ((o.location.z - 4) / 4) ** 2); V[1].inputs[0].default_value = [p + 2.6 * h * near * q for p, q in zip(v0[1], (.72, .70, 1))]; V[2].inputs[0].default_value = [p + .7 * h * near * q for p, q in zip(v0[2], (.72, .70, 1))]
         hd = math.degrees(az) + 180 - 34 * (1 - ease(t, .1, 1.7)); fly(b, (0, 0, H), hd, 2, -30 * (1 - ease(t, .5, 2.0))); b['prop'].rotation_euler.x = t * 11; st.ground.location = (.05 * t * math.sin(az), .05 * t * math.cos(az), 0); a = az + math.pi + math.radians(-13 + 9 * u); d = .0175 + .006 * u; st.look(Vector((math.sin(a) * d, math.cos(a) * d, H - .0008 + .0018 * u)), Vector((0, 0, H + .0009)), 30); st.mark('c172', b.location); st.mark('storm', (cx, cy, 5)); st.mark('foot', (cx, cy, .3))

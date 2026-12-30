@@ -104,7 +104,7 @@ def hudson():
     return st, fr
 def flock():
     """the bottleneck: hundreds of soaring birds over the Hula valley"""
-    st = Stage(33.05, 35.60, 'galil', sun=(24, 60), exag=1.3, veil=.9, exposure=.60, sun_col=(1, .90, .74), sun_k=1.6); P = birds(24, .8); glide = P[_flat(P)]; rng = random.Random(21); r = random.Random(4); F = []; H = .72
+    st = Stage(33.05, 35.60, 'galil', spp=6, sun=(24, 60), exag=1.3, veil=.9, exposure=.60, sun_col=(1, .90, .74), sun_k=1.6); P = birds(24, .8); glide = P[_flat(P)]; rng = random.Random(21); r = random.Random(4); F = []; H = .72
     for i in range(12): a = math.radians(r.uniform(110, 250)); d = r.uniform(7, 30); cloud(f'cu{i % 5 + 1}', (d * math.sin(a), d * math.cos(a), 1.5 + r.uniform(-.1, .2)), r.uniform(1.8, 3.6), st.ground, flip=i % 2, haze=min(.7, d * .022), sun_col=(1, .80, .56), k=(1.4, .7, .5), haze_col=(.72, .66, .66))
     for i in range(420): d = 5 + 210 * rng.random() ** 1.25; o = bird([glide], None, .001 * rng.uniform(.88, 1.12)); F.append((o, d, rng.uniform(-.50, .50) * (d * .75 + 6), rng.uniform(-.34, .52) * (d * .52 + 3), rng.random(), rng.uniform(-6, 6), rng.uniform(-1.2, 1.2), rng.random() < .22))
     hd = math.radians(190); fw = Vector((math.sin(hd), math.cos(hd), 0)); rt = Vector((fw.y, -fw.x, 0))

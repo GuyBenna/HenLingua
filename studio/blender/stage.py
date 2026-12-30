@@ -1,4 +1,5 @@
 """The stage for the p-series: a real aircraft close to the camera, the real country underneath. 1 unit = 1 km, true scale."""
+import zlib
 from earth import *
 from models import load, tune, mats_of, SPEC, DIR
 from bpy_extras.object_utils import world_to_camera_view
@@ -67,10 +68,13 @@ def craft(kind, scale=.001, flame=True):
         if flame:
             for y in sorted({round(sum(_bounds(o)[k][1] for k in (0, 1)) / 2, 1) for o in E}): zc = np.mean([sum(_bounds(o)[k][2] for k in (0, 1)) / 2 for o in E]); xb = min(_bounds(o)[0][0] for o in E); jet_flame(.62, 15, root, (xb + .6, y, zc))
     elif kind == 'iss':
+        for o in list(M):   # the model's array masts are double skins that flicker: slim solid ones instead
+            if len(o.data.polygons) == 64 and o.dimensions.y > 60 or len(o.data.polygons) == 64 and max(o.dimensions) > 60:
+                lo, hi = _bounds(o); c, h = (lo + hi) / 2, (hi - lo) / 2; h = np.where(h > 20, h, .16); V = [tuple(c + h * np.array(q)) for q in ((-1, -1, -1), (1, -1, -1), (1, 1, -1), (-1, 1, -1), (-1, -1, 1), (1, -1, 1), (1, 1, 1), (-1, 1, 1))]; me = bpy.data.meshes.new('mast'); me.from_pydata(V, [], [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]); me.materials.append(o.data.materials[0]); o.data = me
         solar = mat('solar', (.02, .035, .16), .42, 0, coat=.25, emit=.35, emit_color=(.05, .08, .38)); nt = solar.node_tree; N, L = nt.nodes, nt.links; c = N.new('ShaderNodeTexCoord'); br = N.new('ShaderNodeTexBrick'); br.inputs['Scale'].default_value = 1; br.inputs['Color1'].default_value = (.045, .085, .42, 1); br.inputs['Color2'].default_value = (.10, .075, .34, 1); br.inputs['Mortar'].default_value = (.85, .58, .26, 1); br.inputs['Mortar Size'].default_value = .06; br.offset = 0; br.inputs['Brick Width'].default_value = 1.1; br.inputs['Row Height'].default_value = .55; L.new(c.outputs['Object'], br.inputs[0]); L.new(br.outputs[0], N['Principled BSDF'].inputs['Base Color']); foil = mat('foil', (.80, .62, .34), .35, .8, bump=.3, bump_scale=3); white = mat('mod', (.78, .79, .80), .45, .1, bump=.12, bump_scale=2); grey = mat('truss', (.55, .56, .58), .35, .7); rad = mat('rad', (.86, .87, .88), .5)
         for o in M:
             lo, hi = _bounds(o); d = sorted(hi - lo); flat = d[0] < .12 * d[1]; far = abs((lo + hi)[0] / 2) > 18
-            o.data.materials.clear(); o.data.materials.append(solar if d[2] > 9 and flat and far else rad if d[2] > 7 and flat else grey if far else foil if hash(o.name) % 7 == 0 else white)
+            o.data.materials.clear(); o.data.materials.append(solar if d[2] > 9 and flat and far else rad if d[2] > 7 and flat else grey if far else foil if d[2] < 5 and zlib.crc32(o.name.encode()) % 7 == 0 else white)
     elif kind in ('mig25', 'concorde', 'x15'): tune(M, rough=.4, metal=0, coat=.2)
     root.scale = (scale,) * 3; return root
 def fly(o, loc, heading=0, pitch=0, roll=0):
@@ -97,7 +101,7 @@ def face(cam):
 
 # ---------- the stage ----------
 class Stage:
-    def __init__(s, lat, lon, patch=None, sun=(30, 250), exag=1.6, haze=.6, power=6.0, sky=1.6, veil=.9, exposure=.45, spp=6, look='AgX - Punchy', sun_k=1.5, sun_col=(1, .95, .86), region=True, base='israel', step=2):
+    def __init__(s, lat, lon, patch=None, sun=(30, 250), exag=1.6, haze=.6, power=6.0, sky=1.6, veil=.9, exposure=.45, spp=4, look='AgX - Punchy', sun_k=1.5, sun_col=(1, .95, .86), region=True, base='israel', step=2):
         CLOUDS.clear(); s.scene = reset(spp, 3, exposure=exposure, look=look); r = s.scene.render; r.resolution_x, r.resolution_y = RW, RH; s.scene.cycles.transparent_max_bounces = 28; s.at = Atmosphere(sun[0], haze, power, sky=sky); s.E = Earth(lat, lon, exag); s.ground = empty('ground'); s.names = []
         def put(name, step, hole, lift=0.0):
             o, m = s.E.mesh(name, step, hole, drop=-lift); o.parent = s.ground; s.at.veil(m, veil); s.names.append(name)

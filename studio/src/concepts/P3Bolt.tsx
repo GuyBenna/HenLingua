@@ -3,7 +3,7 @@ import {AbsoluteFill} from 'remotion';
 import skin from '../data/track/p3-skin.json';
 import {p} from '../lib/anim';
 import {Illustration} from '../lib/callout';
-import {at, C, cap, Chip, F, Figure, life, Num, Pin, Track} from '../lib/hud';
+import {at, C, cap, Chip, F, Figure, life, Num, Pin, Scrim, Track} from '../lib/hud';
 import {word} from '../lib/timeline';
 import {Captions, Flash, Music, Sfx, Shot, useBeats, Vignette, Voice} from '../lib/ui';
 /** Lightning hits an airliner: where the current goes and why nobody inside feels it. Facts: docs/research.md, p3. */
@@ -21,18 +21,18 @@ export const P3Bolt: React.FC = () => {
       <Shot src="p3-trigger" from={B[5].from} to={B[5].to} />
       <Shot src="p3-away" from={B[6].from} to={end} whip="right" />
       <Flash at={0} o={0.55} d={5} c="#DDE8FF" /><Flash at={word(B[2], 'בום')} o={0.9} d={7} c="#DDE8FF" />
-      <Vignette a={0.32} bottom={0.55} />
+      <Vignette a={0.32} bottom={0.55} /><Scrim o={0.4} />
       <Figure a={k30 - 4} z={B[1].to} y={210} to={30000} from={12000} unit="אמפר" c={BLUE} hit={k30 + 12} dur={14} />
       {f >= out && f < B[1].to && <div style={{position: 'absolute', top: 500, left: 0, right: 0, textAlign: 'center', opacity: life(f, out, B[1].to)}}><Chip size={46}>אף <Num size={52} c={BLUE}>→</Num> זנב</Chip></div>}
       {f >= cage && f < B[2].to && <div style={{position: 'absolute', top: 260, left: 0, right: 0, textAlign: 'center', opacity: life(f, cage + 4, B[2].to)}}><Chip size={50}>הזרם נשאר <span style={{color: BLUE}}>בחוץ</span></Chip></div>}
       <Pin a={B[3].from + 12} z={B[3].to} x={paint.x - 330} y={paint.y + 18} dx={-60} dy={-140} size={42}>צבע</Pin>
       <Pin a={word(B[3], 'רשת', -4)} z={B[3].to} x={mesh.x - 330} y={mesh.y + 20} dx={-190} dy={-120} c={C.amber} size={52} solid>רשת מתכת</Pin>
-      <Pin a={B[3].from + 20} z={B[3].to} x={carbon.x - 330} y={carbon.y + 60} dx={-120} dy={190} size={42}>סיבי פחמן</Pin>
+      <Pin a={B[3].from + 20} z={B[3].to} x={carbon.x - 560} y={carbon.y + 40} dx={-110} dy={105} size={42}>סיבי פחמן</Pin>
       <Figure a={B[4].from + 3} z={B[4].to} y={220} name="לכל מטוס נוסעים" to={1} from={0} unit="ברק בשנה" c={C.amber} dur={6} hit={word(B[4], 'פעם')} />
       {f >= hit && f < B[5].to && <div style={{position: 'absolute', top: 210, left: 0, right: 0, textAlign: 'center', opacity: life(f, hit, B[5].to)}}><div dir="rtl" style={{display: 'flex', justifyContent: 'center', alignItems: 'baseline', gap: 26}}><Num size={230} c={BLUE}>90%</Num></div><div style={{marginTop: 18}}><Chip size={46}>המטוס עצמו הצית אותם</Chip></div></div>}
       <Figure a={far - 4} z={end + 9} y={210} to={20} unit="מייל" c={C.amber} hit={far + 3} dur={9} name="מסופה חזקה" />
       <Illustration />
-      <Captions id={ID} s={{...cap, hot: '#FFD84A'}} />
+      <Captions id={ID} s={{...cap, hot: '#FFD84A', max: 16}} />
       <Voice id={ID} />
       <Music s="mx_storm" id={ID} v={0.62} duck={0.55} mute={[[word(B[2], 'בום') - 5, word(B[2], 'בום') + 12]]} />
       <Sfx at={0} s="thunder" v={0.85} /><Sfx at={0} s="explode" v={0.4} rate={1.2} /><Sfx at={0} s="bed_rain" v={0.16} len={B[3].from} /><Sfx at={0} s="bed_jet" v={0.2} len={B[2].from} />

@@ -134,7 +134,7 @@
 - SR-71: שיא רשמי של 3,529.6 קמ״ש, 28 ביולי 1976 ([Smithsonian](https://www.airandspace.si.edu/stories/editorial/setting-records-sr-71-blackbird), [This Day in Aviation](https://www.thisdayinaviation.com/tag/eldon-w-joersz/)). **חישוב:** 7.1 דקות.
 - תחנת החלל: כ־27,600 קמ״ש ([JAXA](https://iss.jaxa.jp/kids/en/space/102.html), [Caltech](https://coolcosmos.ipac.caltech.edu/ask/282-How-fast-does-the-Space-Station-travel-)). ESA כותבת 28,800. **חישוב:** כ־54 שניות.
 - בזמן שהבלקבירד מסיים, הססנה עברה כ־27 ק״מ. ראש פינה רחוקה כ־34 ק״מ ממטולה.
-- כל הזמנים הם במהירות קבועה, בלי רוח, בלי המראה ונחיתה. "דקות מההמראה" בסרטון הוא הזמן מהקו שמעל מטולה.
+- כל הזמנים הם במהירות קבועה, בלי רוח, בלי המראה ונחיתה. "דקות ממטולה" בסרטון הוא הזמן מרגע המעבר מעל מטולה.
 
 ### p2. הגובה שבו הרוק רותח
 
