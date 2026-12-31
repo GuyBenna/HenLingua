@@ -42,12 +42,15 @@ def board():
     st = Stage(31.5, 35.2, None, sun=(27, 262), exag=2.2, veil=.75, exposure=.5, step=1); E = st.E; hot = mat('ln', (0, 0, 0), 1, emit=1.7, emit_color=(1, .30, .01)); dim = mat('ln2', (1, 1, 1), .5, emit=1.0, alpha=.30); pts = [track(E, i / 120, 9) for i in range(121)]; base = tube('b', pts, .34, dim); base.visible_shadow = False; B_ = craft('sr71', .62, flame=False); C_ = craft('c172', 1.7); J_ = craft('b737', .42); F = dict(sr71=1.0, b737=99.2 / 417, c172=27.1 / 417); seg = [tube('s', [pts[i], pts[i + 1]], .62, hot, res=3) for i in range(120)]
     for o in seg + [m for r_ in (B_, C_, J_) for m in r_.children_recursive]: o.visible_shadow = False
     for r_ in (B_, C_, J_): st.light(r_, 5, 3, (35, 250), (50, 10))
+    size = C_.scale[0]
     def fr(t, u):
-        q = ease(t, .15, 2.3)
-        for k, o in (('sr71', B_), ('b737', J_), ('c172', C_)): f = max(.004, F[k] * q); p = track(E, f, 9) + Vector((0, 0, 6 if k == 'sr71' else 10)); fly(o, p, HD, 0, 0); st.mark(k, p)
+        q = ease(t, .15, 2.3); z = ease(t, 2.4, D[5] - .5)
+        for o in [base] + seg: o.location.z = -6.5 * z  # come down for the slanted close view, or height reads as distance flown
+        for k, o in (('sr71', B_), ('b737', J_), ('c172', C_)): f = max(.004, F[k] * q); p = track(E, f, 9) + Vector((0, 0, mix(6 if k == 'sr71' else 10, -5.4, z))); fly(o, p, HD, 0, 0); st.mark(k, p)
+        C_.scale = (size * mix(1, .5, z),) * 3
         for i, o in enumerate(seg): o.hide_render = i / 120 > q - .005
         for k, w in (('metula', METULA), ('eilat', EILAT), ('rosh', ROSH)): st.mark(k, E(*w, .5))
-        z = ease(t, 2.4, D[5] - .5); a, b_ = track(E, -.16), track(E, .50); c_, d_ = track(E, -.16), track(E, .115); a.z = 430; c_.z = 92; b_.z = d_.z = 0; st.look(mix(a, c_, z), mix(b_, d_, z), mix(33, 35, z), roll=0)
+        a, b_ = track(E, -.16), track(E, .50); c_, d_ = track(E, -.16), track(E, .115); a.z = 430; c_.z = 92; b_.z = d_.z = 0; st.look(mix(a, c_, z), mix(b_, d_, z), mix(33, 35, z), roll=0)
     return st, fr
 def head():
     st = Stage(33.10, 35.60, 'galil', sun=(19, 250), exag=1.2, veil=.85, exposure=.85, sun_col=(1, .80, .58), sun_k=1.9); b = craft('c172'); H = 1.35; import random; r = random.Random(12)
