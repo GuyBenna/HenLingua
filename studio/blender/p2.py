@@ -6,9 +6,9 @@ def fluid(name, color, ior, rough=0.0):
     m = bpy.data.materials.new(name); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; b = N['Principled BSDF']; b.inputs['Base Color'].default_value = (*color, 1); b.inputs['Transmission Weight'].default_value = 1; b.inputs['IOR'].default_value = ior; b.inputs['Roughness'].default_value = rough; return m
 def tumbler():
     """a glass of water, one unit tall as a small aircraft so the lens treats it kindly; bubbles are built once and moved"""
-    r = empty('tumbler'); g = fluid('glass', (.98, 1, 1), 1.46); w = fluid('water', (.90, .97, 1), 1.33); b = fluid('bub', (1, 1, 1), 1.0); H = 13.0
+    r = empty('tumbler'); g = fluid('glass', (.98, 1, 1), 1.46); w = fluid('water', (.90, .97, 1), 1.33); b = fluid('bub', (1, 1, 1), .76); H = 13.0   # air inside water bends light the other way
     lathe('gl', [(0, 4.0), (0, 4.35), (.35, 4.6), (H, 5.5), (H + .12, 5.38), (H, 5.25), (1.1, 4.35), (.95, 4.1), (.95, 0)], g, 96, 'Z', r); n = 72
-    prof = [(1.0, .01), (1.0, 4.2), (9.6, 5.02)]; wa = lathe('wa', prof + [(9.6, 4.4), (9.6, 2.6), (9.6, .01)], w, 96, 'Z', r); wv = [(v.index, v.co.copy()) for v in wa.data.vertices if v.co.z > 9.5]
+    prof = [(1.0, .01), (1.0, 4.2), (9.6, 5.02)]; wa = lathe('wa', prof + [(9.6, 5.0 * (1 - i / 26) + .01) for i in range(1, 27)], w, 96, 'Z', r); wa.data.shade_smooth(); wv = [(v.index, v.co.copy()) for v in wa.data.vertices if v.co.z > 9.5]
     R = random.Random(3); B = []
     for i in range(150):
         a = R.uniform(0, 6.283); q = 4.3 * math.sqrt(R.random()); s = R.choice((.10, .14, .18, .24, .32, .42)) * R.uniform(.8, 1.2); o = ball('b', s, (0, 0, 0), b, seg=16, parent=r); B.append((o, q, a, R.random(), R.uniform(.7, 1.25), s))
@@ -22,7 +22,7 @@ def tumbler():
         wa.data.update()
         for o, a, q, p0, h in sp: f = (p0 + t * 1.5) % 1; o.hide_render = k < .5; o.location = (q * math.cos(a) * (1 + .25 * f), q * math.sin(a) * (1 + .25 * f), 9.6 + h * 4 * f * (1 - f) * 1.0)
     r.scale = (.001,) * 3; return r, boil
-def deep(st): c = st.scene.cycles; c.max_bounces = 14; c.transmission_bounces = 14; c.transparent_max_bounces = 16; c.samples = 12; c.caustics_refractive = False; c.caustics_reflective = False
+def deep(st): c = st.scene.cycles; c.max_bounces = int(os.environ.get('MB', 8)); c.transmission_bounces = c.max_bounces; c.transparent_max_bounces = 16; c.samples = int(os.environ.get('SPP', 5)); c.caustics_refractive = False; c.caustics_reflective = False
 def sky_stage(patch='center', sun=(30, 262), **k): return Stage(LAT, LON, patch, sun=sun, **{**dict(exag=1.35, veil=.8, exposure=.48), **k})
 def hook():
     st = sky_stage(sun=(24, 300)); deep(st); H = 63000 * FT; g, boil = tumbler(); st.light(g, 1.5, 5, (30, 330), (30, 100)); g.location = (0, 0, H)
