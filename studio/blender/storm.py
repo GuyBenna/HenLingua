@@ -16,17 +16,17 @@ def crooked(a, b, rng, rough=.16, depth=8):
     P = [Vector(a), Vector(b)]
     for lv in range(depth):
         Q = [P[0]]
-        for p, q in zip(P, P[1:]): L = (q - p).length; m = (p + q) / 2 + Vector([rng.gauss(0, 1) for _ in range(3)]) * L * rough * (.62 if lv < 2 else 1.0 if lv < 5 else .8); Q += [m, q]
+        for p, q in zip(P, P[1:]): L = (q - p).length; m = (p + q) / 2 + Vector([rng.gauss(0, 1) for _ in range(3)]) * L * rough * (.62 if lv < 2 else 1.0 if lv < 5 else .8 if lv < 8 else .62); Q += [m, q]
         P = Q
     return P
 class Bolt:
     """one lightning channel with branches; grow(f) shows the first part of it, from a to b"""
-    def __init__(s, a, b, seed=1, r=.25, branches=7, rough=.15, m=None, halo=None, spread=.45, twigs=True):
-        rng = random.Random(seed); s.m = m or glow('bolt'); s.parts = []; main = crooked(a, b, rng, rough); L = (Vector(b) - Vector(a)).length; d = (Vector(b) - Vector(a)).normalized(); s.tip = main; s._add(main, r, 0, 1)
+    def __init__(s, a, b, seed=1, r=.25, branches=7, rough=.15, m=None, halo=None, spread=.45, twigs=True, depth=8, fork=(.10, .85)):
+        rng = random.Random(seed); s.m = m or glow('bolt'); s.parts = []; main = crooked(a, b, rng, rough, depth); L = (Vector(b) - Vector(a)).length; d = (Vector(b) - Vector(a)).normalized(); s.tip = main; s._add(main, r, 0, 1)
         for i in range(branches):
-            f = rng.uniform(.10, .85); p = main[int(f * (len(main) - 1))]; w = (d + Vector([rng.gauss(0, spread) for _ in range(3)])).normalized(); l = L * rng.uniform(.12, .42) * (1.15 - f); br = crooked(p, p + w * l, rng, rough * 1.1, 7); s._add(br, r * .42, f, min(1, f + l / L))
+            f = rng.uniform(*fork); p = main[int(f * (len(main) - 1))]; w = (d + Vector([rng.gauss(0, spread) for _ in range(3)])).normalized(); l = L * rng.uniform(.12, .42) * (1.15 - f); br = crooked(p, p + w * l, rng, rough * 1.1, depth - 1); s._add(br, r * .42, f, min(1, f + l / L))
             if twigs:
-                for _ in range(2): g = rng.uniform(.2, .8); q = br[int(g * (len(br) - 1))]; w2 = (w + Vector([rng.gauss(0, .6) for _ in range(3)])).normalized(); s._add(crooked(q, q + w2 * l * .35, rng, rough * 1.1, 6), r * .2, f + g * l / L, f + (g + .35) * l / L)
+                for _ in range(2): g = rng.uniform(.2, .8); q = br[int(g * (len(br) - 1))]; w2 = (w + Vector([rng.gauss(0, .6) for _ in range(3)])).normalized(); s._add(crooked(q, q + w2 * l * .35, rng, rough * 1.1, depth - 2), r * .2, f + g * l / L, f + (g + .35) * l / L)
     def _add(s, P, r, f0, f1):
         c = bpy.data.curves.new('bolt', 'CURVE'); c.dimensions = '3D'; c.bevel_depth = 1; c.bevel_resolution = 1; sp = c.splines.new('POLY'); sp.points.add(len(P) - 1)
         for i, p in enumerate(P): sp.points[i].co = (*p, 1); sp.points[i].radius = r * (1 - .75 * i / len(P)) if f0 or f1 < 1 else r * (1 - .35 * i / len(P))
@@ -37,8 +37,8 @@ class Bolt:
     def at(s, f): return s.tip[int(clamp(f) * (len(s.tip) - 1))]
 class Skin:
     """crawls over the outside of an aircraft: walks along x at a given clock angle and drops to the surface"""
-    def __init__(s, root, x0, x1, axis_z=0.0, only=None):
-        V, F = [], []; k = 0
+    def __init__(s, root, x0, x1, axis_z=0.0, only=None, reach=9):
+        s.reach = reach; V, F = [], []; k = 0
         for o in root.children_recursive:
             if o.type != 'MESH' or (only and not only(o)): continue
             for v in o.data.vertices: V.append(v.co.copy())
@@ -47,7 +47,7 @@ class Skin:
         s.t = BVHTree.FromPolygons(V, F); s.x0, s.x1, s.z = x0, x1, axis_z
     def drop(s, x, ang, lift=.05):
         d = Vector((0, math.cos(ang), math.sin(ang))); c = Vector((x, 0, s.z(x) if callable(s.z) else s.z)); h = s.t.ray_cast(c + d * 6, -d, 6)
-        return None if h[0] is None else h[0] + d * lift
+        return None if h[0] is None or (h[0] - c).length > s.reach else h[0] + d * lift
     def path(s, rng, a0, wander=.5, n=170, x0=None, x1=None):
         P = []; a = a0; v = 0; x0 = s.x0 if x0 is None else x0; x1 = s.x1 if x1 is None else x1
         for i in range(n):

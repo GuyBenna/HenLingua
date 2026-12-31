@@ -203,6 +203,10 @@ def person(name, joints, mats, scale=1.0, parent=None, voxel=.016):
         cap(b, h - d * .03 - q * .035, h + d * .02 - q * .06, .014, .012, 4)
     for s in (-1, 1): blob(b, head + side * s * .079 - fwd * .008 - up * .012, (.012, .02, .03), R)
     finish('skin', b, mats['skin'], .007)
+    if mats.get('eyes'):   # eyes, brows and a mouth, for people who are seen from the front
+        e = bmesh.new()
+        for s in (-1, 1): blob(e, head + side * s * .031 + fwd * .087 + up * .010, (.0105, .008, .0085), R); cap(e, head + side * s * .018 + fwd * .0915 + up * .034, head + side * s * .046 + fwd * .079 + up * .035, .0042, .0034, 5)
+        cap(e, head - side * .015 + fwd * .0885 - up * .062, head + side * .015 + fwd * .0885 - up * .062, .0030, .0030, 5); me = bpy.data.meshes.new(name + 'eyes'); e.to_mesh(me); e.free(); me.shade_smooth(); me.materials.append(mats['eyes']); add(bpy.data.objects.new(name + 'eyes', me), root)
     hb = bmesh.new(); hm = Matrix.Translation(head + up * .012 - fwd * .008) @ R.to_4x4() @ Matrix.Diagonal((.088, .106, .12, 1)); bmesh.ops.create_icosphere(hb, subdivisions=5, radius=1, matrix=hm); kill = []
     for v in hb.verts:
         q = hm.inverted() @ v.co

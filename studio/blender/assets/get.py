@@ -24,5 +24,14 @@ def earth():
 def clouds():
     need = [n for n in 'cu1 cu2 cu3 cu4 cu5 tcu1 tcu2 tcu3 wall2 wall3 wisp1 wisp2'.split() if not os.path.exists(f'{TEX}/clouds/{n}.png')]
     if need: subprocess.run([sys.executable, f'{A}/../cloudcards.py', *need], check=True)
+    for n in need: soften(f'{TEX}/clouds/{n}.png')
+def soften(p, deep=.17):
+    """a cloud that grew into the border of its picture ends there in a straight line: eat that side away in an uneven, soft edge"""
+    import numpy as np; from PIL import Image; from scipy.ndimage import gaussian_filter
+    im = np.asarray(Image.open(p)).copy(); a = im[..., 3].astype('f4') / 255; h, w = a.shape; r = np.random.default_rng(4); keep = np.ones_like(a); y, x = np.mgrid[0:h, 0:w].astype('f4'); done = []
+    n = sum(gaussian_filter(r.standard_normal((h, w)), s) * s * k for s, k in ((26, 1), (12, .55), (5, .3))); n = n / np.abs(n).max()
+    for side, d, L in (('top', y, h), ('bottom', h - 1 - y, h), ('left', x, w), ('right', w - 1 - x, w)):
+        if a[d < 26].max() > .5: q = np.clip((d / L - deep * (.55 + .6 * n)) / (deep * .45), 0, 1); keep *= q * q * (3 - 2 * q); done.append(side)
+    if done: im[..., 3] = (a * keep * 255).astype('u1'); Image.fromarray(im).save(p); print('softened', os.path.basename(p), done)
 if __name__ == '__main__':
     for s in sys.argv[1:] or ('models', 'earth', 'clouds'): globals()[s]()
