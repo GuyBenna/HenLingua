@@ -18,5 +18,5 @@ for d in sys.argv[1:] or [os.path.relpath(x[:-5], SRC) for x in sorted(glob.glob
         if half:   # fill in the gaps, then put every frame that was really rendered back in its place
             os.mkdir(f'{t}/all'); subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '12', '-i', f'{t}/%04d.jpg', '-vf', 'minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none,tpad=stop_mode=clone:stop_duration=0.2', '-frames:v', str(N), '-start_number', '0', '-q:v', '1', f'{t}/all/%04d.jpg'], check=True)
             for f in F: shutil.copy(f, f'{t}/all/')
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '24', '-i', f"{t}/{'all/' if half else ''}%04d.jpg", '-vf', grade(d) + 'unsharp=5:5:0.45:5:5:0', '-frames:v', str(N), '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', to], check=True)
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '24', '-i', f"{t}/{'all/' if half else ''}%04d.jpg", '-vf', 'scale=1080:1920:flags=lanczos,' + grade(d) + 'unsharp=5:5:0.45:5:5:0', '-frames:v', str(N), '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', to], check=True)
     print(d, len(F), 'frames', '(x2)' if half else '', f'{os.path.getsize(to) / 1e6:.1f}MB', flush=True)

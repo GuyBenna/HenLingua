@@ -135,13 +135,13 @@ def seconds(id_):
     m.append(f / 24); return [b - a for a, b in zip(m, m[1:])]
 def run(file, shots):
     """shots: {name: (seconds, build)}; build() makes the scene and returns (stage, frame(t, u)).
-    python pN.py [shot[:u1,u2]] ... [--draft] [--track]   REV=1 renders from the end, HALF=a,b every second frame, PCT=50 size"""
+    python pN.py [shot[:u1,u2]] ... [--draft] [--track]   REV=1 renders from the end, HALF=a,b every second frame, PCT=50 draft size, RES=80 full render at 80% size (a third faster)"""
     args = [a for a in sys.argv[1:] if not a.startswith('--')]; d = '--draft' in sys.argv; base = os.environ.get('OUT', os.path.join(HERE, '..', 'out', '3d', os.path.splitext(os.path.basename(file))[0]))
     for n, (sec, build) in shots.items():
         want = [a for a in args if a.split(':')[0] == n]
         if args and not want: continue
         N = max(1, math.ceil(sec * FPS)); st, fn = build(); s = bpy.context.scene; r = s.render; frames = list(range(N)); folder = os.path.join(base, n + ('-draft' if d else '')); os.makedirs(folder, exist_ok=True)
-        if d: r.resolution_percentage = int(os.environ.get('PCT', 50))
+        r.resolution_percentage = int(os.environ.get('PCT', 50) if d else os.environ.get('RES', 100))
         if '--track' in sys.argv or not (want and ':' in want[0]):
             st.track = {}
             for f in frames: fn(f / FPS, f / max(1, N - 1))
