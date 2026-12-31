@@ -27,12 +27,17 @@
 - גופנים: Heebo ו־Barlow Condensed, רישיון SIL OFL.
 - המוזיקה והאפקטים נוצרו בקוד (`studio/scripts/music.py`, `sfx.py`), בלי דגימות ובלי רישיונות.
 
+## קול
+
+- הקריינות של `p1`–`p4` נוצרה במודל הקול הפתוח [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), רישיון Apache-2.0. הקול תוכנן מתיאור במילים, ואינו קול של אדם אמיתי.
+- יוצרי המודל מבקשים לסמן תוכן כזה כתוכן שנוצר ב־AI. לכן כל שורת תיאור למטה מסתיימת ב־`AI-generated narration`.
+
 ## שורות להדבקה בתיאור
 
-**p1:** `3D models (CC BY 4.0, modified): Cessna 172 by jamesaarestad, Boeing 737 by danielskom111, SR-71 by manilov.ap, ISS by paul_sketch (Sketchfab). Map: Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.`
+**p1:** `3D models (CC BY 4.0, modified): Cessna 172 by jamesaarestad, Boeing 737 by danielskom111, SR-71 by manilov.ap, ISS by paul_sketch (Sketchfab). Map: Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. AI-generated narration.`
 
-**p2:** `3D models (CC BY 4.0, modified): Cessna 172 by jamesaarestad, Boeing 737 by danielskom111, SR-71 and MiG-25 by manilov.ap (Sketchfab). Map: Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.`
+**p2:** `3D models (CC BY 4.0, modified): Cessna 172 by jamesaarestad, Boeing 737 by danielskom111, SR-71 and MiG-25 by manilov.ap (Sketchfab). Map: Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. AI-generated narration.`
 
-**p3:** `3D models (CC BY 4.0, modified): Boeing 737 by danielskom111, Cessna 172 by jamesaarestad (Sketchfab). Map: Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.`
+**p3:** `3D models (CC BY 4.0, modified): Boeing 737 by danielskom111, Cessna 172 by jamesaarestad (Sketchfab). Map: Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. AI-generated narration.`
 
-**p4:** `3D models (CC BY 4.0, modified): Boeing 737 by danielskom111, Cessna 172 by jamesaarestad, White Eagle by GremorySaiyan (Sketchfab). Map: Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.`
+**p4:** `3D models (CC BY 4.0, modified): Boeing 737 by danielskom111, Cessna 172 by jamesaarestad, White Eagle by GremorySaiyan (Sketchfab). Map: Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. AI-generated narration.`

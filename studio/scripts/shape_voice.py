@@ -12,8 +12,10 @@ for e in E:
     for i, l in enumerate(e['lines']):
         r = A.get(f"{e['id'][:2]}.{i}"); src = f"{RAW}/{e['id']}/{i}.wav"
         if not r or not os.path.exists(src): print('missing', e['id'], i); T[e['id']].append(None); continue
-        d = sf.info(src).duration; k = min(1.04, max(.80, PITCH / r['f0'])); to = f"{OUT}/{e['id']}/{i}.wav"
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-af', f"rubberband=tempo={TEMPO}:pitch={k:.4f}:formant=preserved:pitchq=quality,highpass=f=55,equalizer=f=120:t=q:w=.9:g=3.5,equalizer=f=320:t=q:w=1:g=-2,equalizer=f=3400:t=q:w=.8:g=2.5,acompressor=threshold=-22dB:ratio=3.2:attack=6:release=90:makeup=2", '-ar', '44100', to], check=True)
+        d = sf.info(src).duration; k = min(1.04, max(.80, PITCH / r['f0'])) if PITCH else 1; to = f"{OUT}/{e['id']}/{i}.wav"
+        # PITCH=0: the voice is already deep and natural, so it is only cleaned up, never shifted
+        natural = f"atempo={TEMPO},highpass=f=55,equalizer=f=300:t=q:w=1:g=-1.5,equalizer=f=3600:t=q:w=.8:g=1.5,acompressor=threshold=-20dB:ratio=2.2:attack=8:release=120:makeup=1.5"
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-af', natural if not PITCH else f"rubberband=tempo={TEMPO}:pitch={k:.4f}:formant=preserved:pitchq=quality,highpass=f=55,equalizer=f=120:t=q:w=.9:g=3.5,equalizer=f=320:t=q:w=1:g=-2,equalizer=f=3400:t=q:w=.8:g=2.5,acompressor=threshold=-22dB:ratio=3.2:attack=6:release=90:makeup=2", '-ar', '44100', to], check=True)
         dur = sf.info(to).duration; q = dur / d; cap = [w.replace('*', '') for w in l['cap'].split()]; aw = [(s * q, en * q, clean(w)) for s, en, w in r['words']]; n, m = len(cap), len(aw)
         # monotone alignment by spelling; words the recogniser wrote differently are spread between their neighbours
         S = [[0.0] * (m + 1) for _ in range(n + 1)]; B = {}

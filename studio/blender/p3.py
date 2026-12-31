@@ -1,7 +1,8 @@
 """p3 'bolt': lightning hits the aircraft. Where the current goes, and who called it."""
 from storm import *
 from stage import _bounds
-D = seconds('p3-bolt'); NOSE, TAIL, FIN = Vector((19.6, 0, -3.6)), Vector((-19.2, 0, -1.0)), Vector((-18.6, 0, 6.2))
+D = seconds('p3-bolt'); BOOM = json.load(open(os.path.join(HERE, '..', 'src', 'data', 'words.json')))['p3-bolt'][2][2][0]   # the strike lands on the word
+NOSE, TAIL, FIN = Vector((19.6, 0, -3.6)), Vector((-19.2, 0, -1.0)), Vector((-18.6, 0, 6.2))
 def night_jet(st, shine=True):
     b = craft('b737', scale=1); tune([o for o in b.children if o.type == 'MESH'], coat=.9); put = charge(b); st.scene.collection.objects.link; return b, put
 def windows(b, k=3.2):
@@ -87,9 +88,9 @@ def inside():
     class St: pass
     st = St(); st.track = {}
     def fr(t, u):
-        k = strobe(t, .12, decay=.12); sky.inputs['Emission Strength'].default_value = .05 + 26 * k; led.inputs['Emission Strength'].default_value = 2.2
+        k = max(.22 * strobe(t, .06, decay=.08), strobe(t, BOOM, decay=.12)); sky.inputs['Emission Strength'].default_value = .05 + 26 * k; led.inputs['Emission Strength'].default_value = 2.2
         for l in F: l.data.energy = 130 * k
-        j = .020 * math.exp(-max(0, t - .12) * 3.2) * (t > .12); shot(cam, (.98 - .05 * u, 6.0 - .30 * u, 1.60 + j * math.sin(t * 47)), (-1.62, 1.9, 1.02), 23, roll=j * math.sin(t * 39), shake=j, t=t); cam.data.dof.use_dof = False
+        j = .020 * math.exp(-max(0, t - BOOM) * 3.2) * (t > BOOM); shot(cam, (.98 - .05 * u, 6.0 - .30 * u, 1.60 + j * math.sin(t * 47)), (-1.62, 1.9, 1.02), 23, roll=j * math.sin(t * 39), shake=j, t=t); cam.data.dof.use_dof = False
     return st, fr
 def skin():
     import numpy as np; from PIL import Image as I

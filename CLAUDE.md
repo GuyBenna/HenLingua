@@ -44,6 +44,10 @@ npm run render -- n4-roof                   # סרטון אחד אל out/ (בל�
 npm run voice -- <folder>                   # טעינת קריינות: <folder>/<id>/<n>.wav או mp3
 npm run check                               # בדיקת טיפוסים
 
+pip install voxcpm soundfile                # הקול של הערוץ (VoxCPM2, חינמי, רץ על המחשב)
+python scripts/narrate.py <out> p3-bolt     # הקלטת כמה טייקים לכל משפט. לא במקביל לרינדור
+PITCH=0 TEMPO=1.03 python scripts/shape_voice.py <picked> <asr.json> <shaped>   # עיבוד ותזמון מילים, ואז npm run voice
+
 pip install bpy numpy                       # Blender כמודול Python 3.13
 python blender/n1.py hook:.5 --draft        # פריים אחד מהיר
 python blender/n1.py hook                   # שוט שלם אל out/3d
@@ -55,6 +59,7 @@ python blender/p3.py --track                # סדרת p: מיקומי התוו�
 ```
 
 - `src/data/episodes.json`: התסריטים. `say` הוא מה שנאמר, `cap` הוא הכתובית, ו־`*כוכביות*` מדגישות.
+- `voice/narrator.wav`: הקול הקבוע של הסדרה, גבר ישראלי עמוק. כל פרק מוקלט ממנו כדי שהקריין יישאר אותו קריין.
 - `src/data/durations.json` ו־`words.json`: אורך כל משפט, וזמן כל מילה. **הקריינות קובעת את התזמון:** החלפת קול מתזמנת מחדש את כל הסצנות. לא לערוך ביד.
 - `src/concepts/`: סרטון בכל קובץ. `src/lib/`: שוטים, כתוביות, סאונד ותוויות משותפים.
 - `blender/`: סצנה לכל סרטון. `craft.py` בונה מטוסים, `sets.py` תפאורה ועננים, `lib.py` חומרים, אנשים ורינדור. רינדור מלא איטי (שניות לפריים). `HALF=<shots>` מרנדר כל פריים שני ומשלים את השאר.
