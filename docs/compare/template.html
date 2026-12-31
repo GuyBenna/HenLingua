@@ -2,8 +2,8 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>שישה קונספטים לסרטוני תעופה</title>
-<meta name="claude:search" content="דף בחירה בעברית של שישה סרטונים אנכיים קצרים על תעופה, כל אחד בסגנון של ערוץ מצליח אחר: טיסת הרפאים הליוס 522, פתיחת דלת בטיסה, מבחן שבירת להב, אלוהה 243, מרוץ גלישה מתל אביב וענן עדשתי. צופים, בוחרים סגנון אחד לסדרה, ומתחת יש מחקר, מקורות ורעיונות לפרקים. Hebrew aviation shorts, reels, TikTok concept comparison.">
+<title>קונספטים לסרטוני תעופה</title>
+<meta name="claude:search" content="דף בחירה בעברית של סרטונים אנכיים קצרים על תעופה: ארבעה סרטוני תלת־ממד חדשים (חציית ישראל, גובה שיא, ברק במטוס, ציפור במנוע) ומתחתיהם ששת הקונספטים הקודמים, עם המלצה, המחקר והמקורות. aviation shorts comparison page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@500;700&display=swap">
 <style>
@@ -49,26 +49,29 @@ td,li,p{overflow-wrap:break-word}
 @media(max-width:860px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.six{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){body{font-size:16px}nav{gap:12px;font-size:15px}table{font-size:15px}figcaption h3{font-size:18px}.t3 td:first-child{width:27%}}
+@media(min-width:861px){.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}}
 </style>
 </head>
 <body>
 <header class="band"><div class="in">
-<h1>איזה סגנון יהפוך לסדרה?</h1>
-<p>שישה סרטונים חדשים, כל אחד בנוי לפי פורמט אחר שמצליח בעולם. צפו עם קול ובמסך מלא, ובחרו מספר אחד. אפשר גם לשלב, למשל הסגנון של 1 עם הפתיחה של 6.</p>
-<nav><a href="#videos">הסרטונים</a><a href="#pick">ההמלצה</a><a href="#research">המחקר והמקורות</a></nav>
+<h1>ארבעה סרטונים חדשים</h1>
+<p>שניים בנויים לפי ההשוואה על המפה ושניים לפי "מה יקרה אם", שני הסגנונות שאהבתם. התלת־ממד נבנה מחדש, והקריינות היא קול גבר ישראלי אחד, קבוע לכל הסדרה, שנוצר ב־AI. צפו עם קול ובמסך מלא.</p>
+<nav><a href="#videos">החדשים</a><a href="#pick">ההמלצה</a><a href="#before">הסבב הקודם</a><a href="#research">המחקר והמקורות</a></nav>
 </div></header>
-<main class="band" id="videos"><div class="in six"></div></main>
+<main class="band" id="videos"><div class="in six four" data-set="p"></div></main>
 <section class="band pick" id="pick"><div class="in">
-<h2>ההמלצה: 1, טיסת הרפאים</h2>
-<p>לסגנון הזה יש ההוק הכי חזק, ולתעופה יש מאות סיפורים כאלה. כל סיפור נגמר בכלל אחד שסטודנט לטיס לוקח לטיסה הבאה. המטוסים, תא הטייס והשמיים כבר בנויים, ולכן כל פרק הבא קל יותר להפקה.</p>
-<p><b>החיסרון:</b> תאונות עם הרוגים דורשות זהירות. כדאי לערבב סיפורים שבהם כולם ניצלו, כמו הדאון מגימלי.</p>
-<p><b>אם חשוב לפרסם מהר:</b> 4, המטוס בלי הגג. הוא לא דורש רינדור תלת־ממד ארוך.</p>
-<p>הקול סינתטי ונוצר מקומית. קריינות של ElevenLabs צפויה להישמע טבעית יותר, והסרטונים יתזמנו את עצמם מחדש לפיה.</p>
+<!--PICK-->
 </div></section>
+<section class="band" id="before"><div class="in"><h2>הסבב הקודם</h2>
+<div class="six" data-set="n" style="margin-top:24px"></div></div></section>
 <section class="band" id="research"><div class="in"><!--RESEARCH--></div></section>
 <script>
 {
 const items=[
+ ['p1-race','כמה זמן לוקח לחצות את ישראל?','השוואה על מפה','ססנה, בואינג, בלקבירד ותחנת החלל יוצאים יחד ממטולה לאילת.','חזק: הפער בין המקומות מפתיע, והסיום הוא חישוב שמשתמשים בו בטיסה.'],
+ ['p2-lift','הגובה שבו הרוק רותח','השוואה בגובה','מטפסים מהססנה ועד שיא הגובה של המיג 25, ועוברים את קו ארמסטרונג.','חזק: כל כמה שניות מספר חדש, והמצלמה רק עולה.'],
+ ['p3-bolt','ברק פוגע במטוס שלכם','מה יקרה אם','לאן הולכים 30,000 אמפר, ולמה בפנים שומעים רק בום.','חזק: מצב מפחיד עם תשובה מרגיעה. חלש: רוב הסצנות בלילה, וזה פחות בולט בשמש.'],
+ ['p4-bird','ציפור נכנסת למנוע','מה יקרה אם','מנוע חתוך לשניים, מבחן התקינה, וההדסון.','חזק: רואים בדיוק מה קורה בפנים, והסיום הוא כלל לטיסה.'],
  ['n1-ghost','1. טיסת הרפאים','fern, תיעוד קולנועי','הליוס 522: שני F-16 מגיעים למטוס נוסעים, ובתא הטייס אף אחד לא זז.','חזק: מתח שמחזיק עד הסוף. חלש: סיפור עם הרוגים, ולכן דורש זהירות בכל פרק.'],
  ['n2-door','2. לפתוח דלת בטיסה','Zack D. Films, שאלה ותשובה','מה באמת קורה כשמושכים בידית ב־35,000 רגל.','חזק: שאלה שכולם שאלו. חלש: צריך למצוא עוד שאלות ברמה הזאת.'],
  ['n3-blade','3. לפוצץ מנוע בכוונה','Jared Owen, חתך של מכונה','המבחן שכל מנוע סילון חייב לעבור לפני שהוא טס.','חזק: הכי הרבה ידע טכני. חלש: כל פרק דורש מודל חדש ומדויק.'],
@@ -76,7 +79,7 @@ const items=[
  ['n5-glide','5. מי מגיע הכי רחוק','MetaBallStudios ו־RED SIDE, השוואה','ארבעה כלי טיס בלי מנוע מעל תל אביב, על מפה אמיתית של ישראל.','חזק: מחכים לראות מי מנצח, ומתווכחים בתגובות. חלש: פחות סיפור.'],
  ['n6-clouds','6. איזה ענן מסוכן','סרטוני חידון עם ספירה לאחור','שלושה עננים, שלוש שניות, ותשובה אחת שיכולה לפרק מטוס.','חזק: הצופה משתתף. חלש: הפתיחה חוזרת על עצמה בסדרה ארוכה.']];
 const len=/*LEN*/{};
-document.querySelector('.six').innerHTML=items.map(([id,n,by,d,s])=>`<figure><video src="${id}.mp4" poster="${id}.jpg" controls playsinline preload="none" aria-label="${n}"></video><figcaption><h3>${n}</h3><p class="by">לפי ${by}</p><p>${d}</p><small>${s}</small><small>${len[id]||''} שניות</small></figcaption></figure>`).join('');
+document.querySelectorAll('[data-set]').forEach(g=>g.innerHTML=items.filter(([id])=>id[0]===g.dataset.set).map(([id,n,by,d,s])=>`<figure><video src="${id}.mp4" poster="${id}.jpg" controls playsinline preload="none" aria-label="${n}"></video><figcaption><h3>${n}</h3><p class="by">${by}</p><p>${d}</p><small>${s}</small><small>${len[id]||''} שניות</small></figcaption></figure>`).join(''));
 const vs=[...document.querySelectorAll('video')];
 vs.forEach(v=>v.addEventListener('play',()=>vs.forEach(o=>o!==v&&o.pause())));
 }

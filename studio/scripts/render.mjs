@@ -8,7 +8,7 @@ import {browserPath} from './browser.mjs';
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : JSON.parse(readFileSync('src/data/episodes.json', 'utf8')).map((e) => e.id);
 const o = {serveUrl: await bundle({entryPoint: path.resolve('src/index.ts')}), browserExecutable: browserPath(), chromiumOptions: {gl: 'swangle'}};
 mkdirSync('out', {recursive: true});
-const POSTER = {'n1-ghost': 90, 'n2-door': 60, 'n3-blade': 190, 'n4-roof': 74, 'n5-glide': 40, 'n6-clouds': 24};
+const POSTER = {'n1-ghost': 90, 'n2-door': 60, 'n3-blade': 190, 'n4-roof': 74, 'n5-glide': 40, 'n6-clouds': 24, 'p3-bolt': 2, 'p4-bird': 64};
 for (const id of ids) {
   const t = Date.now(), composition = await selectComposition({...o, id}), outputLocation = `out/${id}.raw.mp4`, to = +(process.env.TO ?? 0), final = `out/${id}${to ? '-preview' : ''}.mp4`;
   await renderMedia({...o, composition, codec: 'h264', frameRange: to ? [0, to - 1] : null, crf: 22, pixelFormat: 'yuv420p', imageFormat: 'jpeg', jpegQuality: 92, audioBitrate: '192k', outputLocation, concurrency: +(process.env.CONCURRENCY ?? 0) || null});
