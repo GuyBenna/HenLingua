@@ -29,7 +29,7 @@ export const P4Bird: React.FC = () => {
       {f >= B[2].from && f < B[2].to && <div style={{position: 'absolute', top: 230, left: 0, right: 0, textAlign: 'center', opacity: life(f, word(B[2], 'המנוע', -4), B[2].to)}}><Chip size={56} c={C.green} solid>ממשיך לעבוד</Chip></div>}
       {f >= B[3].from && f < B[3].to && <div style={{position: 'absolute', top: 230, left: 0, right: 0, textAlign: 'center', opacity: life(f, B[3].from + 4, B[3].to)}}><Chip size={50}>מבחן תקינה · כוח מלא</Chip></div>}
       {f >= B[4].from && f < B[4].to && <div style={{position: 'absolute', top: 205, left: 0, right: 0, textAlign: 'center', opacity: life(f, B[4].from + 3, B[4].to)}}><Num size={150}>15.1.2009</Num><div style={{marginTop: 18}}><Chip size={44}>US Airways 1549 · ניו יורק</Chip></div></div>}
-      {f < river && <Pin a={hitF - 2} z={Math.min(river, hitF + 44)} x={H.x} y={H.y} dx={-60} dy={190} c={C.red} size={48} solid>שני המנועים</Pin>}
+      {f < river && <Pin a={hitF - 2} z={Math.min(river, hitF + 44)} x={H.x} y={H.y} dx={Math.min(-60, 850 - H.x)} dy={190} c={C.red} size={48} solid>שני המנועים</Pin>}
       <Pin a={river} z={B[4].to} x={D.x} y={D.y} dx={70} dy={200} c={C.cyan} size={50} solid>נהר ההדסון</Pin>
       <Figure a={half - 5} z={B[5].to} y={210} to={500} from={120} unit="מיליון ציפורים" c={C.amber} size={210} hit={half + 14} sub={f >= word(B[5], 'פעמיים', -3) ? <Chip size={46}>פעמיים בשנה</Chip> : null} />
       <Pin a={word(B[6], 'מטפסים', -3)} z={end + 9} x={J.x + 130} y={J.y - 40} dx={120} dy={-190} c={C.green} size={56} solid>מטפסים ↑</Pin>
